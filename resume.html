@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roshan Raj – Resume</title>
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Page setup (A4) ===== */
+  @page { size: A4; margin: 12mm 14mm; }
+
+  :root {
+    --navy: #1f2a44;
+    --text: #2b2b2b;
+    --muted: #555;
+    --rule: #c9ccd3;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #e9ebef;
+    font-family: "Merriweather", Georgia, serif;
+    font-weight: 300;
+    color: var(--text);
+    font-size: 8.6pt;
+    line-height: 1.42;
+  }
+
+  .page {
+    width: 210mm;
+    max-width: 100%;
+    min-height: 297mm;
+    margin: 24px auto;
+    padding: 12mm 14mm;
+    background: #fff;
+    box-shadow: 0 2px 14px rgba(0,0,0,.12);
+  }
+
+  b, strong { font-weight: 700; color: #1d1d1d; }
+
+  /* ===== Header ===== */
+  header { text-align: center; margin-bottom: 14px; }
+  header h1 {
+    margin: 0 0 4px;
+    font-size: 17pt;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .contact { font-size: 7.4pt; color: var(--muted); }
+  .contact span + span::before { content: "•"; margin: 0 8px; color: #999; }
+  .contact a { color: inherit; text-decoration: none; }
+
+  /* ===== Sections ===== */
+  section { margin-top: 13px; }
+  h2 {
+    margin: 0 0 6px;
+    padding-bottom: 3px;
+    font-size: 10pt;
+    font-weight: 700;
+    letter-spacing: .3px;
+    color: var(--navy);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .entry { margin-bottom: 9px; }
+  .entry h3 {
+    margin: 0;
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .entry-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 8pt;
+    color: #1d1d1d;
+  }
+  .entry-sub { font-size: 8pt; }
+
+  ul { margin: 3px 0 0; padding-left: 12px; }
+  li { margin-bottom: 1px; }
+  li::marker { color: #777; }
+
+  .skills p { margin: 0 0 5px; }
+
+  /* ===== Toolbar (hidden when printing) ===== */
+  .toolbar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; gap: 8px; justify-content: center; align-items: center;
+    padding: 10px;
+    background: var(--navy);
+    font-family: system-ui, sans-serif; font-size: 13px; color: #fff;
+  }
+  .toolbar a, .toolbar button {
+    border: 0; border-radius: 6px; padding: 7px 14px;
+    font: inherit; cursor: pointer; text-decoration: none;
+  }
+  .toolbar a { color: #fff; opacity: .85; }
+  .toolbar a:hover { opacity: 1; }
+  .toolbar a.btn { background: #fff; color: var(--navy); font-weight: 600; opacity: 1; }
+
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .page { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+    .entry { break-inside: avoid; }
+    h2 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <a href="./">← Back to site</a>
+  <a class="btn" href="resume.pdf" download="Roshan_Raj_Resume.pdf">⬇ Download PDF</a>
+</div>
+
+<main class="page" id="resume">
+
+  <header>
+    <h1>Roshan Raj</h1>
+    <div class="contact">
+      <span>Bengaluru, India</span>
+      <span><a href="mailto:raj_roshan@outlook.com">raj_roshan@outlook.com</a></span>
+      <span><a href="https://www.linkedin.com/in/roshan139154">in/roshan139154</a></span>
+    </div>
+  </header>
+
+  <section>
+    <h2>SUMMARY</h2>
+    <p style="margin:0">
+      Software engineer with <b>7 years of experience</b> in serverless architecture, event-driven systems, and enterprise analytics. At Koch Inc., drives backend and cloud architecture for Bossmac, the core analytics and reporting platform at Flint Hills Resources. Works across relational and <b>graph data (Neo4j)</b>, high-throughput data pipelines, and infrastructure modernization with <b>AWS CDK and TypeScript.</b>
+    </p>
+  </section>
+
+  <section>
+    <h2>EXPERIENCE</h2>
+
+    <div class="entry">
+      <h3>Technical Engineer</h3>
+      <div class="entry-meta"><span>Koch Inc.</span><span>March 2023 – Present, Bengaluru, India</span></div>
+      <ul>
+        <li><b>Bossmac platform:</b> Drive backend and cloud architecture for <b>Flint Hills Resources' core analytics and reporting platform.</b> Act as the main technical link between product and engineering, turning business goals and reporting requirements into technical specs, <b>phased roadmaps</b>, and architecture designs.</li>
+        <li><b>Graph data for C3.ai:</b> Helped move siloed Oracle/SQL schemas to a <b>Neo4j graph model</b> for the C3.ai Enterprise AI integration, and tuned ingestion for <b>high-density relationships</b> so data from fragmented silos can feed C3.ai's predictive models.</li>
+        <li><b>Enterprise event bus:</b> Designed a decoupled event layer on <b>AWS EventBridge and SQS</b> across <b>50+ integrations</b>, with idempotency and dead-letter queues to keep transactions consistent across distributed systems.</li>
+        <li><b>SSTv2 → AWS CDK migration:</b> Migrate the full service landscape from <b>SSTv2 to AWS CDK</b> for finer control over provisioning, stronger security compliance, and one standard deployment lifecycle. Co-designed <b>reusable CDK constructs and templates</b> that make secure-by-design the default and speed up onboarding.</li>
+        <li><b>Post-deploy validation:</b> Built an Effect-based testing framework that checks infrastructure state and audits permissions after every deployment, sharply reducing access-denied incidents in production.</li>
+        <li><b>Node.js upgrade:</b> Led a multi-service upgrade to <b>Node.js v24</b> using <b>TypeScript and TDD</b>, with 100% service uptime throughout.</li>
+        <li><b>AI-assisted development:</b> Brought <b>GitHub Spec Kit</b> into the team repo, adding a spec-driven flow (spec → plan → tasks → implementation) with AI coding agents. This standardized how engineers scope and build features and sped up delivery.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <h3>Software Engineer</h3>
+      <div class="entry-meta"><span>Torry Harris Integration Solutions</span><span>August 2019 – February 2023, Bengaluru, India</span></div>
+      <ul>
+        <li>Designed and developed REST APIs using Node.js and MongoDB for enterprise and e-learning platforms.</li>
+        <li>Built scalable AWS solutions leveraging Lambda, EC2, S3, and Athena for analytics and automation.</li>
+        <li>Led deployments using PM2 and Node.js Clustering behind AWS Load Balancers.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>EDUCATION</h2>
+
+    <div class="entry">
+      <h3>PGP – Data Science and Business Analytics</h3>
+      <div class="entry-sub">University of Texas at Austin • Online • 2022 • <a href="https://eportfolio.mygreatlearning.com/roshan-raj" style="color:inherit">ePortfolio</a></div>
+    </div>
+
+    <div class="entry">
+      <h3>Bachelor of Computer Science and Engineering</h3>
+      <div class="entry-sub">Mangalore Institute of Technology &amp; Engineering • Mangalore, IN • 2019</div>
+    </div>
+  </section>
+
+  <section class="skills">
+    <h2>SKILLS</h2>
+    <p>Languages: Node.js (v14–v24), TypeScript, Python, SQL</p>
+    <p>AI &amp; LLM: C3.ai Enterprise AI, AI coding agents, GitHub Spec Kit (spec-driven development)</p>
+    <p>Cloud &amp; Infrastructure (AWS): Lambda, EventBridge, SQS, S3, DynamoDB, Athena, EC2, CloudFront, VPC, CloudFormation, IAM</p>
+    <p>Architectural Patterns: Serverless Architecture, Event-Driven Systems (EDA), RESTful APIs, Microservices, Graph-based Data Modeling</p>
+    <p>Infrastructure as Code (IaC) &amp; DevOps: SST (v2/Ion), AWS CDK, CI/CD Pipeline Automation, Asset Hashing &amp; Bundling</p>
+    <p>Databases: Neo4j (GraphDB), MongoDB, OracleDB, MySQL, DynamoDB</p>
+    <p>Testing &amp; Quality: Vitest, TDD (Test Driven Development), Effect-TS (Testing/Validation)</p>
+  </section>
+
+</main>
+
+</body>
+</html>

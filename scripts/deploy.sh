@@ -32,6 +32,12 @@ if grep -q "TODO" data/life.js 2>/dev/null && [ "${ALLOW_DRAFTS:-0}" != "1" ]; t
     exit 1
 fi
 
+# resume.pdf is built from resume.html; rebuild it if the HTML has changed since.
+if [ resume.html -nt resume.pdf ]; then
+    echo "resume.html is newer than resume.pdf; rebuilding the PDF"
+    scripts/build-resume-pdf.sh
+fi
+
 # Log in only when the SSO session has expired
 if ! aws sts get-caller-identity --profile "$PROFILE" >/dev/null 2>&1; then
     aws sso login --profile "$PROFILE"
@@ -73,5 +79,14 @@ aws s3 cp "$STAMPED" "s3://$BUCKET/index.html" --profile "$PROFILE" \
     --content-type "text/html; charset=utf-8" \
     --cache-control "no-cache" \
     ${DRYRUN[@]+"${DRYRUN[@]}"}
+
+# Other top-level pages (e.g. resume.html): uploaded as they are, also always revalidated.
+for page in *.html; do
+    [ "$page" = "index.html" ] && continue
+    aws s3 cp "$page" "s3://$BUCKET/$page" --profile "$PROFILE" \
+        --content-type "text/html; charset=utf-8" \
+        --cache-control "no-cache" \
+        ${DRYRUN[@]+"${DRYRUN[@]}"}
+done
 
 echo "Done: https://$BUCKET"
