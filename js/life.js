@@ -53,11 +53,12 @@
         return node;
     };
 
+    // The map is a picture for screen readers; the tabs beside it are the way in
     const svg = el('svg', {
         viewBox: `0 0 ${W} ${H}`,
         class: 'map-svg',
-        role: 'group',
-        'aria-label': 'Map of places I have travelled to in India'
+        role: 'img',
+        'aria-label': `Map of India showing trips from home in ${data.home ? data.home.name : 'Bengaluru'} to ${data.places.map((p) => p.name).join(', ')}. Use the place tabs to read about each one.`
     });
 
     const grid = el('g', { class: 'map-grid', 'aria-hidden': 'true' });
@@ -131,13 +132,8 @@
         const py = y(p.lat);
         const side = LABEL[p.label] ? p.label : (px > W * 0.62 ? 'left' : 'right');
         const pos = LABEL[side](px, py);
-        const g = el('g', {
-            class: 'map-pin',
-            role: 'button',
-            tabindex: 0,
-            'aria-label': `${p.name}, ${p.region}`,
-            'data-id': p.id
-        });
+        // Pins answer to the mouse; keyboard and screen-reader users have the tabs
+        const g = el('g', { class: 'map-pin', 'data-id': p.id });
         g.appendChild(el('circle', { cx: px, cy: py, r: 16, class: 'map-pin-hit' }));
         g.appendChild(el('circle', { cx: px, cy: py, r: 11, class: 'map-pin-ring' }));
         g.appendChild(el('circle', { cx: px, cy: py, r: 5.5, class: 'map-pin-dot' }));
@@ -148,9 +144,6 @@
             'text-anchor': pos.anchor
         }, p.name));
         g.addEventListener('click', () => select(p.id));
-        g.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(p.id); }
-        });
         pins.set(p.id, g);
         svg.appendChild(g);
     });
@@ -159,10 +152,28 @@
 
     /* ---------- Tabs and postcard ---------- */
 
+    // Tabs: one tab stop for the list, left/right arrows (and Home/End) move between places
+    tabs.setAttribute('role', 'tablist');
+    tabs.setAttribute('aria-label', 'Places');
+    card.setAttribute('role', 'tabpanel');
+    card.setAttribute('tabindex', '0');
+    card.removeAttribute('aria-live');
     tabs.innerHTML = data.places.map((p) =>
-        `<li><button type="button" data-id="${esc(p.id)}" aria-pressed="false">${esc(p.name)}</button></li>`
+        `<li role="presentation"><button type="button" role="tab" id="trip-tab-${esc(p.id)}" data-id="${esc(p.id)}"
+            aria-selected="false" aria-controls="postcard" tabindex="-1">${esc(p.name)}</button></li>`
     ).join('');
-    tabs.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => select(b.dataset.id)));
+    const tabButtons = [...tabs.querySelectorAll('[role="tab"]')];
+    tabButtons.forEach((b, i) => {
+        b.addEventListener('click', () => select(b.dataset.id));
+        b.addEventListener('keydown', (e) => {
+            const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabButtons.length - 1 }[e.key];
+            if (to == null) return;
+            e.preventDefault();
+            const next = tabButtons[(to + tabButtons.length) % tabButtons.length];
+            next.focus();
+            select(next.dataset.id);
+        });
+    });
 
     const renderCard = (p) => {
         const photos = (p.photos || []).slice(0, 3);
@@ -188,7 +199,12 @@
         if (!p || id === current) return;
         current = id;
         pins.forEach((g, key) => g.classList.toggle('is-selected', key === id));
-        tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+        tabButtons.forEach((b) => {
+            const on = b.dataset.id === id;
+            b.setAttribute('aria-selected', String(on));
+            b.tabIndex = on ? 0 : -1;
+        });
+        card.setAttribute('aria-labelledby', `trip-tab-${id}`);
         renderCard(p);
         drawRoute(p);
     };
