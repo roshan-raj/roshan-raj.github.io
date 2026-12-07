@@ -54,7 +54,23 @@
 
     menuToggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
     nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+    // While the menu is open, Tab cycles through the toggle and the links only;
+    // Escape closes it and puts focus back on the toggle
+    document.addEventListener('keydown', (e) => {
+        if (!nav.classList.contains('open')) return;
+        if (e.key === 'Escape') {
+            setMenu(false);
+            menuToggle.focus();
+            return;
+        }
+        if (e.key !== 'Tab') return;
+        const stops = [menuToggle, ...nav.querySelectorAll('a')];
+        const at = stops.indexOf(document.activeElement);
+        const next = at === -1 ? 0 : (at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length;
+        e.preventDefault();
+        stops[next].focus();
+    });
     // Never trap the user: a tap anywhere outside the open menu dismisses it
     document.addEventListener('pointerdown', (e) => {
         if (nav.classList.contains('open') && !nav.contains(e.target) && !menuToggle.contains(e.target)) {
