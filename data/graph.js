@@ -56,7 +56,7 @@ window.SKILL_GRAPH = {
         // Links to add when a project's tags don't name the skill directly
         // e.g. { 'Some Project': ['SQL'] }
         extraSkills: {},
-        // Projects to leave out of the graph
-        exclude: ['Weather Application']
+        // Projects to leave out of the graph, e.g. ['Some Project']
+        exclude: []
     }
 };

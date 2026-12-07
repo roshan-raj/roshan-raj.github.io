@@ -104,9 +104,9 @@
 
     /* ---------- Projects (from data/projects.js) ---------- */
 
-    const grid = document.getElementById('projects-grid');
-    const moreWrap = document.getElementById('projects-more');
-    const moreList = document.getElementById('projects-more-list');
+    const featuredHost = document.getElementById('projects-featured');
+    const earlierWrap = document.getElementById('projects-earlier');
+    const earlierList = document.getElementById('projects-earlier-list');
 
     const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (c) => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -121,78 +121,68 @@
         return items.length ? `<p class="project-stack">${items.map(escapeHtml).join(' · ')}</p>` : '';
     };
 
-    // A screenshot if the project has one, otherwise its steps drawn as a small flow
-    const projectVisual = (p) => {
-        if (p.image) {
-            return `<div class="project-visual"><img src="${escapeHtml(p.image)}" alt="Screenshot of ${escapeHtml(p.title)}" loading="lazy"></div>`;
-        }
-        if (Array.isArray(p.diagram) && p.diagram.length) {
-            return `
-            <div class="project-visual">
-                <ol class="flow" aria-label="How ${escapeHtml(p.title)} works">
-                    ${p.diagram.map((step) => `<li><span class="flow-step">${escapeHtml(step)}</span></li>`).join('')}
-                </ol>
-            </div>`;
-        }
-        return '';
+    const link = (url, text, label) => `<a class="text-link" href="${escapeHtml(url)}" target="_blank" rel="noopener"
+        aria-label="${escapeHtml(label)}">${text} ${ARROW}</a>`;
+
+    // The screenshot, or a placeholder while 'image' is still empty
+    const screenshot = (p) => {
+        if (!('image' in p)) return '';
+        if (!p.image) return '<div class="project-shot project-shot-empty"><span class="todo">Screenshot to come</span></div>';
+        const srcset = p.imageSrcset ? ` srcset="${escapeHtml(p.imageSrcset)}" sizes="(min-width: 768px) 46vw, 92vw"` : '';
+        return `<img class="project-shot" src="${escapeHtml(p.image)}"${srcset} alt="Screenshot of ${escapeHtml(p.title)}"
+            width="1600" height="1000" loading="lazy" decoding="async">`;
     };
 
-    const projectLinks = (p) => `
-        <p class="project-links">
-            ${p.liveUrl ? `<a class="text-link" href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener"
-                aria-label="Live site for ${escapeHtml(p.title)}">Live site ${ARROW}</a>` : ''}
-            <a class="text-link" href="${escapeHtml(p.githubUrl)}" target="_blank" rel="noopener"
-                aria-label="Code for ${escapeHtml(p.title)}">Code ${ARROW}</a>
-            ${p.writeupUrl ? `<a class="text-link" href="${escapeHtml(p.writeupUrl)}" target="_blank" rel="noopener"
-                aria-label="Write-up for ${escapeHtml(p.title)}">Write-up ${ARROW}</a>` : ''}
-        </p>`;
+    // The project's steps as a small flow, always on one row
+    const flow = (p) => (Array.isArray(p.diagram) && p.diagram.length ? `
+        <ol class="flow" aria-label="How ${escapeHtml(p.title)} works">
+            ${p.diagram.map((step) => `<li><span class="flow-step">${escapeHtml(step)}</span></li>`).join('')}
+        </ol>` : '');
 
-    const projectCard = (p, i) => `
-        <article class="project reveal" style="--delay:${(i % 3) * 80}ms">
-            ${projectVisual(p)}
+    const featuredCard = (p) => `
+        <article class="project project-feature reveal">
             <div class="project-body">
-                <span class="project-index">${String(i + 1).padStart(2, '0')}</span>
                 <h3 class="project-title">${escapeHtml(p.title)}</h3>
-                <p class="project-desc">${escapeHtml(p.problem || p.description || '')}</p>
+                <p class="project-desc">${escapeHtml(p.problem || '')}</p>
                 ${p.learned ? `
                 <div class="project-learned">
                     <h4>What I learned</h4>
                     <p>${escapeHtml(p.learned)}</p>
                 </div>` : ''}
                 ${stackLine(p)}
-                ${projectLinks(p)}
+                <p class="project-links">
+                    ${p.liveUrl ? link(p.liveUrl, 'Live site', `Live site for ${p.title}`) : ''}
+                    ${link(p.githubUrl, 'Code', `Code for ${p.title}`)}
+                    ${p.writeupUrl ? link(p.writeupUrl, 'How I built it', `How I built ${p.title}, on DEV`) : ''}
+                </p>
+            </div>
+            <div class="project-media">
+                ${screenshot(p)}
+                ${flow(p)}
             </div>
         </article>`;
 
-    const projectRow = (p) => `
-        <li class="project-row">
-            <a href="${escapeHtml(p.githubUrl)}" target="_blank" rel="noopener">
-                <span class="project-row-title">${escapeHtml(p.title)}</span>
-                <span class="project-row-desc">${escapeHtml(p.problem || p.description || '')}</span>
-                <span class="project-row-tech">${escapeHtml((p.technologies || []).join(' · '))}</span>
-                ${ARROW}
-            </a>
+    const earlierRow = (p) => `
+        <li class="earlier-item">
+            <p class="earlier-head">
+                <span class="earlier-name">${escapeHtml(p.title)}</span>
+                <span class="earlier-year">${p.year ? escapeHtml(p.year) : '<span class="todo">year</span>'}</span>
+            </p>
+            <p class="earlier-desc">${escapeHtml(p.problem || '')}</p>
+            ${link(p.githubUrl, 'Code', `Code for ${p.title}`)}
         </li>`;
 
     const projects = Array.isArray(window.PROJECTS) ? window.PROJECTS : [];
-    // With nothing marked as featured, every project gets a full card
-    const featured = projects.some((p) => p.featured) ? projects.filter((p) => p.featured) : projects;
-    const others = projects.filter((p) => !featured.includes(p));
+    const featured = projects.filter((p) => p.featured);
+    const earlier = projects.filter((p) => !p.featured);
 
-    if (featured.length) {
-        grid.innerHTML = featured.map(projectCard).join('');
-        observeReveals(grid);
-    } else {
-        grid.innerHTML = `
-            <p class="projects-fallback">
-                Browse my projects on
-                <a class="text-link" href="https://github.com/roshan-raj" target="_blank" rel="noopener">GitHub</a>.
-            </p>`;
+    if (featuredHost && featured.length) {
+        featuredHost.innerHTML = featured.map(featuredCard).join('');
+        observeReveals(featuredHost);
     }
-
-    if (others.length && moreWrap) {
-        moreList.innerHTML = others.map(projectRow).join('');
-        moreWrap.hidden = false;
+    if (earlierWrap && earlier.length) {
+        earlierList.innerHTML = earlier.map(earlierRow).join('');
+        earlierWrap.hidden = false;
     }
 
     /* ---------- Latest articles (live from the DEV API) ---------- */
