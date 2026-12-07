@@ -23,11 +23,12 @@ EXCLUDES=(
     --exclude "*.HEIC"
 )
 
-# data/life.js holds drafts until the TODOs are filled in; don't publish them by accident.
-# Set ALLOW_DRAFTS=1 to deploy anyway.
-if grep -q "TODO" data/life.js 2>/dev/null && [ "${ALLOW_DRAFTS:-0}" != "1" ]; then
-    echo "data/life.js still has TODO placeholders:" >&2
-    grep -n "TODO" data/life.js | head -5 >&2
+# TODO(roshan) markers stand for facts still to be filled in (job title, numbers, dates);
+# don't publish them by accident. Set ALLOW_DRAFTS=1 to deploy anyway.
+DRAFT_FILES=(index.html resume.html data/*.js)
+if grep -q "TODO" "${DRAFT_FILES[@]}" 2>/dev/null && [ "${ALLOW_DRAFTS:-0}" != "1" ]; then
+    echo "These files still have TODO placeholders:" >&2
+    grep -n "TODO" "${DRAFT_FILES[@]}" | cut -c1-160 | head -20 >&2
     echo "Fill them in, or run with ALLOW_DRAFTS=1 to deploy anyway." >&2
     exit 1
 fi
