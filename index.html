@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- TODO(roshan): confirm the official job title (spec P0-2). "Technical Engineer" (as on the resume) is
          interim. It appears in: <title>, meta description, og:title, twitter:title, og:image:alt, twitter:image:alt, the hero badge,
-         About "Currently", the Experience heading, data/graph.js (role key), resume.html, scripts/og-image.html. -->
+         About "Currently", the Experience heading, the JSON-LD jobTitle below, data/graph.js (role key), resume.html,
+         scripts/og-image.html. -->
     <title>Roshan Raj — Technical Engineer</title>
     <meta name="description"
         content="Roshan Raj is a Technical Engineer at Koch Inc. in Bengaluru, building serverless, event-driven systems with TypeScript, AWS CDK and Neo4j.">
@@ -28,6 +29,25 @@
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="canonical" href="https://roshansidequest.com/">
+
+    <!-- Who this page is about, for search engines. sameAs: the profiles in Contact. -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Roshan Raj",
+        "jobTitle": "Technical Engineer",
+        "worksFor": { "@type": "Organization", "name": "Koch Inc." },
+        "url": "https://roshansidequest.com/",
+        "sameAs": [
+            "https://github.com/roshan-raj",
+            "https://www.linkedin.com/in/roshan139154/",
+            "https://stackoverflow.com/users/8496328/roshan-raj",
+            "https://dev.to/roshanraj"
+        ]
+    }
+    </script>
 
     <!-- Mark JS as on, and apply the saved theme, before paint to avoid a flash -->
     <script>
