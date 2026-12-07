@@ -811,11 +811,6 @@ picture {
     background: var(--accent);
 }
 
-.highlights strong {
-    color: var(--text);
-    font-weight: 600;
-}
-
 /* Impact numbers */
 
 .impact {

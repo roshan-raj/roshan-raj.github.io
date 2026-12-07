@@ -299,18 +299,21 @@
                     <h2>Where I’ve been building.</h2>
                     <p class="head-note">Seven years of backend and cloud work, from REST APIs to enterprise event
                         buses.</p>
+                    <!-- TODO(roshan): fill in the numbers marked N (spec P1-7): integrations on the bus,
+                         services in the Node.js 24 upgrade, services moved to CDK. Or delete the third card:
+                         "7 years" already appears elsewhere on the page. -->
                     <dl class="impact">
                         <div>
-                            <dt>50+</dt>
-                            <dd>integrations on an event bus I architected</dd>
+                            <dt><span class="todo">N</span></dt>
+                            <dd>integrations on an event bus I designed</dd>
                         </div>
                         <div>
-                            <dt>100%</dt>
-                            <dd>uptime through a multi-service Node.js v24 upgrade</dd>
+                            <dt>Zero</dt>
+                            <dd>downtime across a <span class="todo">N</span>-service upgrade to Node.js 24</dd>
                         </div>
                         <div>
-                            <dt>7 yrs</dt>
-                            <dd>building serverless backends on AWS</dd>
+                            <dt><span class="todo">N</span></dt>
+                            <dd>services moved from SST to AWS CDK</dd>
                         </div>
                     </dl>
                 </header>
@@ -325,28 +328,18 @@
                                 <p class="role-desc">Driving backend and cloud architecture for a core enterprise
                                     analytics and reporting platform. I partner with product managers and business
                                     analysts to turn complex reporting needs into fast, scalable data services.</p>
+                                <!-- TODO(roshan): fill in the facts marked in dashed boxes (spec P1-7) -->
                                 <ul class="highlights">
-                                    <li><strong>Enterprise event bus.</strong> Architected a decoupled communication
-                                        layer on AWS EventBridge and SQS, with idempotency and dead-letter patterns
-                                        across 50+ integrations to keep transactions intact across distributed
-                                        systems.</li>
-                                    <li><strong>Graph-based data strategy.</strong> Helped move siloed Oracle/SQL
-                                        schemas to a Neo4j graph model, and optimised ingestion for dense
-                                        relationships to power C3.ai predictive engines.</li>
-                                    <li><strong>SST to AWS CDK migration.</strong> Leading the move of the whole
-                                        service landscape to AWS CDK for finer resource control, stronger security
-                                        compliance and a standard deployment lifecycle.</li>
-                                    <li><strong>Reusable CDK constructs.</strong> Co-designed shared constructs and
-                                        templates that standardise architecture across the organisation and make
-                                        every new service secure by design.</li>
-                                    <li><strong>Post-deploy validation.</strong> Built a custom Effect-based testing
-                                        framework that audits permissions after each deployment, drastically cutting
-                                        production access-denied incidents.</li>
-                                    <li><strong>Modernisation.</strong> Led a multi-service upgrade to Node.js v24 with
-                                        TypeScript and TDD, keeping 100% service uptime throughout.</li>
-                                    <li><strong>Product ↔ engineering bridge.</strong> Turned ambiguous business goals
-                                        into technical requirements, phased roadmaps and architectural blueprints,
-                                        including the C3.ai enterprise AI integration.</li>
+                                    <li>Designed the EventBridge and SQS bus that carries <span class="todo">N</span> integrations, with
+                                        DynamoDB idempotency keys and dead-letter queues so a failing consumer never
+                                        loses an event.</li>
+                                    <li>Moved reporting data from Oracle and SQL schemas into a Neo4j graph that feeds
+                                        C3.ai predictive models; <span class="todo">result, e.g. a key query went from X s to Y s</span>.</li>
+                                    <li>Leading the move of <span class="todo">N</span> services from SST to AWS CDK, on shared constructs
+                                        that make new services secure by default.</li>
+                                    <li>Built an Effect-TS check that tests each service’s IAM permissions after every
+                                        deploy. Access-denied incidents in production fell from <span class="todo">before</span> to
+                                        <span class="todo">after</span> a month.</li>
                                 </ul>
                             </div>
                         </li>
@@ -355,6 +348,8 @@
                             <div>
                                 <h3 class="role-title">Software Engineer</h3>
                                 <p class="role-company">Torry Harris Integration Solutions · Bengaluru</p>
+                                <!-- TODO(roshan), optional: add one number to the first bullet if you have one,
+                                     e.g. requests per day or number of APIs (spec P1-7) -->
                                 <ul class="highlights">
                                     <li>Designed and built REST APIs with Node.js and MongoDB for enterprise and
                                         e-learning platforms.</li>
