@@ -1870,6 +1870,27 @@ em {
     overflow: visible;
 }
 
+.map-credit {
+    max-width: 440px;
+    margin: 8px auto 0;
+    font-family: var(--font-mono);
+    font-size: .66rem;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--muted);
+}
+
+.map-credit a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 2px;
+}
+
+.map-credit a:hover {
+    color: var(--accent);
+}
+
 .map-grid line {
     stroke: var(--border);
     stroke-width: 1;
@@ -1887,6 +1908,52 @@ em {
     text-anchor: start;
 }
 
+.map-land {
+    fill: color-mix(in srgb, var(--text) 5%, transparent);
+    stroke: color-mix(in srgb, var(--text) 24%, transparent);
+    stroke-width: 1;
+    stroke-linejoin: round;
+}
+
+.map-compass path {
+    fill: var(--muted);
+}
+
+.map-compass text {
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    font-weight: 600;
+    fill: var(--muted);
+}
+
+.map-route-trail {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-dasharray: 4 4;
+}
+
+.map-route-reveal {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 6;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: map-draw-route .8s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+@keyframes map-draw-route {
+    to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .map-route-reveal {
+        animation: none;
+        stroke-dashoffset: 0;
+    }
+}
+
 .map-home rect {
     fill: var(--surface);
     stroke: var(--text-soft);
@@ -1897,6 +1964,10 @@ em {
     font-family: var(--font-mono);
     font-size: 9px;
     fill: var(--muted);
+    paint-order: stroke;
+    stroke: var(--bg);
+    stroke-width: 3px;
+    stroke-linejoin: round;
 }
 
 .map-pin {

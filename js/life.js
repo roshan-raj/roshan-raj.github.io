@@ -29,7 +29,7 @@
     /* ---------- Map ---------- */
 
     // Plain equirectangular projection over India's latitude and longitude range.
-    // Only a grid is drawn, no outline, so the pins carry the geography.
+    // Layers, bottom to top: grid, landmass, route arc from Home, pins.
     const LON = [68, 98];
     const LAT = [6, 37];
     const W = 300;
@@ -64,13 +64,48 @@
     }
     svg.appendChild(grid);
 
+    const ring = (pts) => 'M' + pts.map(([lon, lat]) => `${x(lon).toFixed(1)} ${y(lat).toFixed(1)}`).join('L') + 'Z';
+    // Landmass from data/india-outline.js; the map still works without it
+    if (Array.isArray(window.INDIA_OUTLINE)) {
+        svg.appendChild(el('path', { class: 'map-land', d: window.INDIA_OUTLINE.map(ring).join(''), 'aria-hidden': 'true' }));
+    }
+
+    // Compass, balancing the islands in the empty south-west corner
+    const compass = el('g', { class: 'map-compass', 'aria-hidden': 'true' });
+    const cx = x(70.5);
+    const cy = y(8.6);
+    compass.appendChild(el('path', { d: `M${cx} ${cy - 13}L${cx + 4} ${cy}L${cx} ${cy - 3}L${cx - 4} ${cy}Z` }));
+    compass.appendChild(el('text', { x: cx, y: cy - 17, 'text-anchor': 'middle' }, 'N'));
+    svg.appendChild(compass);
+
+    // Route from Home to the selected place, redrawn on every selection. A dashed
+    // trail is revealed by an animated solid mask, so the dashes stay put while it draws.
+    const routeLayer = el('g', { class: 'map-route', 'aria-hidden': 'true' });
+    svg.appendChild(routeLayer);
+    const arcPath = (x1, y1, x2, y2) => {
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2;
+        const qx = mx - (y2 - y1) * 0.2;
+        const qy = my + (x2 - x1) * 0.2;
+        return `M${x1.toFixed(1)} ${y1.toFixed(1)}Q${qx.toFixed(1)} ${qy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    };
+    const drawRoute = (p) => {
+        routeLayer.replaceChildren();
+        if (!data.home) return;
+        const d = arcPath(x(data.home.lon), y(data.home.lat), x(p.lon), y(p.lat));
+        const mask = el('mask', { id: 'map-route-mask', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H });
+        mask.appendChild(el('path', { d, pathLength: 100, class: 'map-route-reveal' }));
+        routeLayer.appendChild(mask);
+        routeLayer.appendChild(el('path', { d, class: 'map-route-trail', mask: 'url(#map-route-mask)' }));
+    };
+
     // Home, as a reference point
     if (data.home) {
         const hx = x(data.home.lon);
         const hy = y(data.home.lat);
         const home = el('g', { class: 'map-home', 'aria-hidden': 'true' });
         home.appendChild(el('rect', { x: hx - 4, y: hy - 4, width: 8, height: 8, rx: 1.5 }));
-        home.appendChild(el('text', { x: hx, y: hy + 17, 'text-anchor': 'middle' }, `Home · ${data.home.name}`));
+        home.appendChild(el('text', { x: hx + 9, y: hy + 3.5, 'text-anchor': 'start' }, `Home · ${data.home.name}`));
         svg.appendChild(home);
     }
 
@@ -149,6 +184,7 @@
         pins.forEach((g, key) => g.classList.toggle('is-selected', key === id));
         tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
         renderCard(p);
+        drawRoute(p);
     };
 
     select(data.places[0] && data.places[0].id);
