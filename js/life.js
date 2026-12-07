@@ -179,7 +179,6 @@
                 <h3 class="postcard-title">${esc(p.name)}</h3>
                 <p class="postcard-line">${text(p.postcard, 'Add a postcard line')}</p>
                 <p class="postcard-memory">${text(p.memory, 'Add one line on what stood out')}</p>
-                ${(p.tags || []).length ? `<ul class="chips">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
             </div>`;
     };
 

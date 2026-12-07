@@ -482,28 +482,6 @@ ol {
     margin-bottom: 16px;
 }
 
-.chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.chips li {
-    padding: 5px 12px;
-    font-family: var(--font-mono);
-    font-size: .76rem;
-    color: var(--text-soft);
-    background: var(--sand);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    transition: border-color .2s, color .2s;
-}
-
-.chips li:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-}
-
 .mini-title {
     font-family: var(--font-mono);
     font-size: .78rem;
@@ -846,9 +824,6 @@ picture {
     max-width: 72ch;
 }
 
-.role .chips {
-    margin-top: 18px;
-}
 
 .highlights {
     margin-top: 22px;
@@ -1086,8 +1061,11 @@ picture {
     color: var(--text);
 }
 
-.project .chips {
+.project-stack {
     margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: .8rem;
+    color: var(--text-soft);
 }
 
 .project-links {
@@ -2195,9 +2173,6 @@ html:not(.js) .graph-caption,
     color: var(--text-soft);
 }
 
-.postcard .chips {
-    margin-top: 16px;
-}
 
 /* In the gym (SquadFit) */
 

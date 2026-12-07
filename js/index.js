@@ -115,7 +115,11 @@
     const ARROW = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>`;
 
-    const chips = (list) => `<ul class="chips">${(list || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>`;
+    // One line of mono text, at most five items: the project's own 'stack', or its first technologies
+    const stackLine = (p) => {
+        const items = (Array.isArray(p.stack) && p.stack.length ? p.stack : p.technologies || []).slice(0, 5);
+        return items.length ? `<p class="project-stack">${items.map(escapeHtml).join(' · ')}</p>` : '';
+    };
 
     // A screenshot if the project has one, otherwise its steps drawn as a small flow
     const projectVisual = (p) => {
@@ -155,7 +159,7 @@
                     <h4>What I learned</h4>
                     <p>${escapeHtml(p.learned)}</p>
                 </div>` : ''}
-                ${chips(p.technologies)}
+                ${stackLine(p)}
                 ${projectLinks(p)}
             </div>
         </article>`;

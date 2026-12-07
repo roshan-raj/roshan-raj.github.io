@@ -8,6 +8,8 @@
 //   image       optional path to a screenshot, shown instead of the diagram
 //   writeupUrl  optional link to an article about it
 //   liveUrl     optional link to the running app
+//   stack       optional: the one-line tech list on the card, at most 5 items
+//               (without it, the first 5 technologies are shown)
 //
 // Projects without featured: true are listed compactly under "More projects".
 // The skills graph (data/graph.js) reads title and technologies from here too.
@@ -18,6 +20,7 @@ window.PROJECTS = [
         "problem": "Fitness trackers are built for one person, but habits stick better with friends. SquadFit gives a friend group shared workouts, meal logs, streaks and a leaderboard.",
         "learned": "Adding an MCP server taught me to treat an AI assistant as one more API client: same auth, same validation, no special trust.",
         "diagram": ["Web app or AI assistant", "Cognito", "Lambda", "DynamoDB"],
+        "stack": ["TypeScript", "Next.js", "AWS CDK", "DynamoDB", "MCP"],
         "technologies": [
             "TypeScript",
             "Next.js",
