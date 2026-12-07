@@ -653,6 +653,13 @@ picture {
     font-size: clamp(1.9rem, 3.4vw, 2.6rem);
 }
 
+/* Writing: a wider head column, so "Notes from building / real systems." breaks in two */
+@media (min-width: 821px) {
+    #writing .split {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.75fr);
+    }
+}
+
 .split .section-head {
     position: sticky;
     top: 104px;
