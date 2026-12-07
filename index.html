@@ -469,10 +469,52 @@
 
                 <div class="section-body">
 
-                    <!-- Filled from the DEV API by js/index.js; stays hidden if that fails -->
-                    <div class="articles" id="articles" data-dev-username="roshanraj" data-limit="4" hidden>
+                    <!-- The articles as of the last edit, so the list works without JavaScript.
+                         js/index.js swaps in the live list from the DEV API (at most 4) when that
+                         request succeeds with at least one article. -->
+                    <div class="articles" id="articles" data-dev-username="roshanraj" data-limit="4">
                         <h3 class="mini-title">Latest articles</h3>
-                        <ul id="articles-list"></ul>
+                        <ul id="articles-list">
+                            <li>
+                                <a class="article" href="https://dev.to/roshanraj/i-built-a-gym-tracker-for-my-friends-then-gave-it-an-ai-coach-via-mcp-i6b" target="_blank" rel="noopener">
+                                    <span class="article-title">I Built a Gym Tracker for My Friends, Then Gave It an AI Coach via MCP</span>
+                                    <span class="article-meta">
+                                        <time datetime="2026-12-05T13:52:33Z">5 Dec 2026</time>
+                                        <span>9 min read</span>
+                                    </span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M7 17L17 7M8 7h9v9" />
+                                    </svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="article" href="https://dev.to/roshanraj/tdd-your-way-to-bulletproof-integrations-3m6l" target="_blank" rel="noopener">
+                                    <span class="article-title">TDD Your Way to Bulletproof Integrations</span>
+                                    <span class="article-meta">
+                                        <time datetime="2025-05-27T19:00:00Z">27 May 2025</time>
+                                        <span>4 min read</span>
+                                    </span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M7 17L17 7M8 7h9v9" />
+                                    </svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="article" href="https://dev.to/roshanraj/deploy-react-spa-to-cloudfront-and-s3-53ki" target="_blank" rel="noopener">
+                                    <span class="article-title">Deploy React SPA to CloudFront and S3</span>
+                                    <span class="article-meta">
+                                        <time datetime="2022-08-06T09:10:10Z">6 Aug 2022</time>
+                                        <span>2 min read</span>
+                                    </span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M7 17L17 7M8 7h9v9" />
+                                    </svg>
+                                </a>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>

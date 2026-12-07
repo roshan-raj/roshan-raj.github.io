@@ -223,8 +223,8 @@
         </li>`;
     };
 
-    // If the request fails or there is nothing to show, the section simply keeps
-    // its static content: the block below stays hidden.
+    // The page ships with the articles as of the last edit. If the request fails or
+    // returns nothing, that static list simply stays.
     const loadArticles = async () => {
         if (!articlesWrap || !window.fetch) return;
         const username = articlesWrap.dataset.devUsername;
@@ -240,7 +240,6 @@
             const articles = await res.json();
             if (!Array.isArray(articles) || !articles.length) return;
             articlesList.innerHTML = articles.slice(0, limit).map(articleRow).join('');
-            articlesWrap.hidden = false;
         } catch (e) {
             /* offline, blocked or timed out */
         } finally {
