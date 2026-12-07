@@ -16,8 +16,15 @@
     const missing = (label) => `<span class="todo">${esc(label)}</span>`;
     const text = (value, label) => (value ? esc(value) : missing(label));
 
+    // Each JPEG has 480 and 960 px WebP copies next to it (name-480.webp, name-960.webp).
+    // The frames are at most about 360 px wide, so these cover 1x to 3x screens.
+    const webp = (src, w) => src.replace(/\.jpe?g$/i, `-${w}.webp`);
     const photo = (p, label) => p && p.src
-        ? `<img src="${esc(p.src)}" alt="${esc(p.alt || '')}" loading="lazy"${p.focus ? ` style="object-position: ${esc(p.focus)}"` : ''}>`
+        ? `<picture>
+               <source type="image/webp" sizes="(max-width: 480px) 46vw, 360px"
+                   srcset="${esc(webp(p.src, 480))} 480w, ${esc(webp(p.src, 960))} 960w">
+               <img src="${esc(p.src)}" alt="${esc(p.alt || '')}" width="400" height="500" loading="lazy" decoding="async"${p.focus ? ` style="object-position: ${esc(p.focus)}"` : ''}>
+           </picture>`
         : `<span class="photo-empty" role="img" aria-label="Photo to come">
                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

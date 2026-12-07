@@ -18,7 +18,7 @@ favicon.ico
 index.html
 README.md
 assets/
-    logo.png
+    avatar-*.webp, avatar-480.png, icon-192.png
 css/
     index.css
 data/
@@ -31,7 +31,7 @@ js/
 - **css/index.css:** Styles for layout, animations, and themes.
 - **js/index.js:** Handles interactivity, animations, theme toggling, and dynamic content.
 - **data/projects.js:** Project data for the showcase section.
-- **assets/logo.png:** Logo image.
+- **assets/avatar-*.webp:** The avatar at 64–960 px, with a PNG fallback. The master is scripts/avatar-source.png.
 
 ## Getting Started
 

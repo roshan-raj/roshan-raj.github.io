@@ -635,6 +635,11 @@ em {
     place-items: end center;
 }
 
+/* <picture> wrappers stay out of layout: the <img> inside is styled as before */
+picture {
+    display: contents;
+}
+
 .portrait-frame img {
     width: 88%;
     height: auto;
