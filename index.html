@@ -389,6 +389,13 @@
                         it does and why it’s there, or send an event through.</p>
                 </header>
 
+                <!-- Without JavaScript the diagram can't be drawn; this says the same in one line -->
+                <noscript>
+                    <p class="arch-static">An event goes from a producer to EventBridge, where a rule forwards it to
+                        an SQS queue. A Lambda consumer reads the queue and writes to Neo4j. Messages that keep failing
+                        land in a dead-letter queue, and DynamoDB idempotency keys make every retry safe.</p>
+                </noscript>
+
                 <div class="arch reveal">
                     <div class="arch-controls">
                         <button class="btn btn-primary arch-btn" type="button" data-arch-run="success">
@@ -441,6 +448,63 @@
                 </header>
 
                 <div id="projects-featured"></div>
+
+                <!-- Without JavaScript: the same projects as data/projects.js, as plain text.
+                     Keep in step with that file. -->
+                <noscript>
+                    <article class="project project-feature">
+                        <div class="project-body">
+                            <h3 class="project-title">SquadFit</h3>
+                            <p class="project-desc">Fitness trackers are built for one person, but habits stick better
+                                with friends. SquadFit gives a friend group shared workouts, meal logs, streaks and a
+                                leaderboard.</p>
+                            <div class="project-learned">
+                                <h4>What I learned</h4>
+                                <p>Adding an MCP server taught me to treat an AI assistant as one more API client: same
+                                    auth, same validation, no special trust.</p>
+                            </div>
+                            <p class="project-stack">TypeScript · Next.js · AWS CDK · DynamoDB · MCP</p>
+                            <p class="project-links">
+                                <a class="text-link" href="https://squadfit.roshansidequest.com/">Live site ↗</a>
+                                <a class="text-link" href="https://github.com/TacticalHacker/calci">Code ↗</a>
+                                <a class="text-link"
+                                    href="https://dev.to/roshanraj/i-built-a-gym-tracker-for-my-friends-then-gave-it-an-ai-coach-via-mcp-i6b">How
+                                    I built it ↗</a>
+                            </p>
+                        </div>
+                    </article>
+                    <div class="projects-earlier">
+                        <h3 class="mini-title">Earlier work</h3>
+                        <ul class="earlier-list">
+                            <li class="earlier-item">
+                                <p class="earlier-head"><span class="earlier-name">Social Media Tourism</span></p>
+                                <p class="earlier-desc">An aviation company was cold-calling customers. This predicts which
+                                    social-network users are likely to buy a ticket, so ads go only to them.</p>
+                                <a class="text-link" href="https://github.com/roshan-raj/social-media-tourism">Code ↗</a>
+                            </li>
+                            <li class="earlier-item">
+                                <p class="earlier-head"><span class="earlier-name">Blockchain Visualization</span></p>
+                                <p class="earlier-desc">Proof-of-work is hard to picture from text alone. This
+                                    computer-graphics project animates how a block is mined and added to the chain.</p>
+                                <a class="text-link"
+                                    href="https://github.com/roshan-raj/Computer-Graphic-Project-on-working-of-Blockchain">Code
+                                    ↗</a>
+                            </li>
+                            <li class="earlier-item">
+                                <p class="earlier-head"><span class="earlier-name">NodeJS Blockchain</span></p>
+                                <p class="earlier-desc">A small blockchain with proof-of-work, written to understand the
+                                    fundamentals by building them.</p>
+                                <a class="text-link" href="https://github.com/roshan-raj/NodeJS-BlockChain">Code ↗</a>
+                            </li>
+                            <li class="earlier-item">
+                                <p class="earlier-head"><span class="earlier-name">Shop Management System</span></p>
+                                <p class="earlier-desc">Lets shopkeepers list products and customers buy them, with home
+                                    delivery or in-store pickup.</p>
+                                <a class="text-link" href="https://github.com/roshan-raj/Shop-Management-System">Code ↗</a>
+                            </li>
+                        </ul>
+                    </div>
+                </noscript>
 
                 <div class="projects-earlier reveal" id="projects-earlier" hidden>
                     <h3 class="mini-title">Earlier work</h3>
@@ -526,6 +590,22 @@
                     <h2>Mountains, ruins, rain-forest and the sea.</h2>
                     <p class="head-note life-note">Where I go when I’m not building systems.</p>
                 </header>
+
+                <!-- Without JavaScript: the trips from data/life.js as plain text. Keep in step. -->
+                <noscript>
+                    <ul class="travel-static">
+                        <li><strong>Ladakh</strong>, North. August 2026. Thin air, huge sky. Zero humidity, crisp
+                            mountain silence, and seeing the entire valley glow after dark.</li>
+                        <li><strong>Meghalaya</strong>, Northeast. July 2024. Living root bridges and non-stop rain.
+                            Clouds spilling over the cliffs, waterfalls everywhere, and crossing a bridge grown from
+                            living roots.</li>
+                        <li><strong>Mangalore</strong>, Southwest coast.</li>
+                        <li><strong>Hampi</strong>, Deccan plateau. October 2023. Granite boulders, golden hour.
+                            Intricate Vijayanagara stonework at Vittala Temple and sunset views over the Virupaksha
+                            gopuram.</li>
+                        <li><strong>Andaman</strong>, Islands, Bay of Bengal. September 2025.</li>
+                    </ul>
+                </noscript>
 
                 <div class="travel reveal">
                     <div class="travel-map">

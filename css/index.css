@@ -2509,6 +2509,35 @@ kbd {
     }
 }
 
+/* ---------- Without JavaScript ---------- */
+
+/* Parts that only work with a script step aside; <noscript> text stands in */
+html:not(.js) .arch,
+html:not(.js) .travel,
+html:not(.js) .palette-btn,
+html:not(.js) #theme-toggle,
+html:not(.js) .copy-btn,
+html:not(.js) .menu-btn {
+    display: none;
+}
+
+.arch-static,
+.travel-static {
+    max-width: 72ch;
+    color: var(--text-soft);
+}
+
+.travel-static {
+    display: grid;
+    gap: 12px;
+    padding: 0;
+}
+
+.travel-static strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
 /* ---------- Reveal on scroll ---------- */
 
 .js .reveal {
@@ -2535,9 +2564,11 @@ kbd {
         animation: none !important;
     }
 
+    /* No scroll reveals: everything is simply there */
     .js .reveal {
+        opacity: 1;
         transform: none;
-        transition: opacity .4s ease;
+        transition: none;
     }
 
     .btn:hover,
