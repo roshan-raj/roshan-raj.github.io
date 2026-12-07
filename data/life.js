@@ -73,11 +73,14 @@ window.LIFE = {
             region: 'Islands, Bay of Bengal',
             lat: 11.62, lon: 92.73,
             label: 'below',
-            month: '',                             
-            postcard: '',                          
-            memory: '',                            
-            tags: ['diving'],                      
-            photos: []                             
+            month: 'September 2025',
+            postcard: '',
+            memory: '',
+            tags: ['diving'],
+            photos: [
+                { src: 'assets/travel/andaman/andaman-1.jpg', alt: 'Bleached driftwood on a white-sand beach, turquoise waves under heavy storm clouds', focus: '72% 50%' },
+                { src: 'assets/travel/andaman/andaman-2.jpg', alt: 'A natural rock arch framing a cloudy sky above a boulder-strewn shore' }
+            ]
         }
     ],
 
