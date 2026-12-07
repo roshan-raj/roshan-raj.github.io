@@ -15,8 +15,7 @@
 // Projects without featured: true are listed under "Earlier work", one row each
 // with year: the year it was built.
 //
-// The skills graph (data/graph.js) and the command palette read title and
-// technologies from here too.
+// The skills graph (data/graph.js) reads title and technologies from here too.
 window.PROJECTS = [
     {
         "title": "SquadFit",

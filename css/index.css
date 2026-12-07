@@ -1169,7 +1169,6 @@ picture {
     transform: translate(2px, -2px);
 }
 
-
 /* ---------- Writing ---------- */
 
 .articles ul {
@@ -2003,7 +2002,6 @@ html:not(.js) .graph-caption,
     fill: var(--accent);
 }
 
-
 .travel-side {
     display: flex;
     flex-direction: column;
@@ -2277,199 +2275,6 @@ html:not(.js) .graph-caption,
     border-top: 0;
 }
 
-/* ---------- Command palette ---------- */
-
-kbd {
-    display: inline-block;
-    min-width: 1.7em;
-    padding: 1px 6px;
-    font-family: var(--font-mono);
-    font-size: .7rem;
-    line-height: 1.5;
-    text-align: center;
-    color: var(--muted);
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-}
-
-.palette-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 40px;
-    padding: 0 10px 0 14px;
-    font: inherit;
-    font-size: .9rem;
-    color: var(--muted);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    cursor: pointer;
-    transition: border-color .2s, color .2s, transform .2s var(--ease);
-}
-
-.palette-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-}
-
-.palette-btn svg {
-    width: 16px;
-    height: 16px;
-}
-
-.palette {
-    width: min(560px, calc(100vw - 32px));
-    max-height: min(520px, calc(100dvh - 120px));
-    margin: 12vh auto auto;
-    padding: 0;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-lg);
-    overflow: hidden;
-}
-
-.palette[open] {
-    display: flex;
-    flex-direction: column;
-    animation: palette-in .22s var(--ease);
-}
-
-.palette::backdrop {
-    background: var(--backdrop);
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
-}
-
-@keyframes palette-in {
-    from {
-        opacity: 0;
-        transform: translateY(-8px) scale(.98);
-    }
-}
-
-.palette-search {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0 16px;
-    border-bottom: 1px solid var(--border);
-}
-
-.palette-search svg {
-    flex: none;
-    width: 18px;
-    height: 18px;
-    color: var(--muted);
-}
-
-.palette-search input {
-    flex: 1;
-    min-width: 0;
-    height: 54px;
-    padding: 0;
-    font: inherit;
-    /* 16px keeps iOS from zooming the page when the field is focused */
-    font-size: 1rem;
-    color: var(--text);
-    background: transparent;
-    border: 0;
-    outline: none;
-}
-
-.palette-search input::placeholder {
-    color: var(--muted);
-}
-
-.palette-list {
-    flex: 1;
-    min-height: 0;
-    padding: 6px 8px 8px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-}
-
-.palette-group {
-    padding: 12px 10px 6px;
-    font-family: var(--font-mono);
-    font-size: .68rem;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-.palette-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 10px;
-    font-size: .96rem;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-}
-
-.palette-item[aria-selected="true"] {
-    color: var(--accent);
-    background: var(--accent-soft);
-}
-
-.palette-item-group {
-    flex: none;
-    font-family: var(--font-mono);
-    font-size: .7rem;
-    color: var(--muted);
-}
-
-.palette-empty {
-    padding: 28px 18px;
-    color: var(--muted);
-    text-align: center;
-}
-
-.palette-foot {
-    display: flex;
-    gap: 18px;
-    padding: 10px 16px;
-    font-size: .78rem;
-    color: var(--muted);
-    border-top: 1px solid var(--border);
-}
-
-.palette-foot span {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.toast {
-    position: fixed;
-    left: 50%;
-    bottom: 28px;
-    z-index: 90;
-    max-width: calc(100vw - 32px);
-    padding: 10px 18px;
-    font-size: .92rem;
-    color: var(--bg);
-    background: var(--text);
-    border-radius: 999px;
-    box-shadow: var(--shadow-lg);
-    opacity: 0;
-    visibility: hidden;
-    transform: translate(-50%, 10px);
-    transition: opacity .25s ease, transform .35s var(--ease), visibility .25s;
-    pointer-events: none;
-}
-
-.toast.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, 0);
-}
-
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -2491,7 +2296,6 @@ kbd {
 
 .btn:active,
 .icon-btn:active,
-.palette-btn:active,
 .socials a:active,
 .nav a:active {
     transform: scale(.96);
@@ -2526,7 +2330,6 @@ kbd {
 /* Parts that only work with a script step aside; <noscript> text stands in */
 html:not(.js) .arch,
 html:not(.js) .travel,
-html:not(.js) .palette-btn,
 html:not(.js) #theme-toggle,
 html:not(.js) .copy-btn,
 html:not(.js) .menu-btn {
@@ -2591,7 +2394,6 @@ html:not(.js) .menu-btn {
     .copy-btn:active,
     .nav a:active,
     .project:hover,
-    .palette-btn:active,
     .hero-portrait:hover .portrait-frame img,
     .contact-email:hover svg,
     .btn-primary:hover svg,
@@ -2630,20 +2432,6 @@ html:not(.js) .menu-btn {
 
 /* ---------- Responsive ---------- */
 
-@media (max-width: 1100px) {
-    .palette-btn {
-        width: 40px;
-        padding: 0;
-        justify-content: center;
-        color: var(--text);
-    }
-
-    .palette-btn-text,
-    .palette-btn kbd {
-        display: none;
-    }
-}
-
 @media (max-width: 960px) {
     .split {
         grid-template-columns: 1fr;
@@ -2660,12 +2448,11 @@ html:not(.js) .menu-btn {
     .head-note {
         max-width: 60ch;
     }
-
 }
 
-/* Below this width the seven links, search and theme buttons no longer fit on one
-   row next to the name, so the links move into the menu */
-@media (max-width: 1020px) {
+/* Below this width the seven links and the theme button no longer fit on one row
+   next to the name (they need about 942 px), so the links move into the menu */
+@media (max-width: 960px) {
     .menu-btn {
         display: inline-grid;
     }
@@ -2741,7 +2528,6 @@ html:not(.js) .menu-btn {
         border-bottom: 1px solid var(--border);
     }
 
-
     .arch-card dd {
         min-height: 0;
     }
@@ -2799,7 +2585,6 @@ html:not(.js) .menu-btn {
         padding: 22px;
     }
 
-
     .article {
         grid-template-columns: minmax(0, 1fr) auto;
     }
@@ -2807,14 +2592,6 @@ html:not(.js) .menu-btn {
     .article-meta {
         grid-column: 1;
         grid-row: 2;
-    }
-
-    .palette {
-        margin-top: 76px;
-    }
-
-    .palette-foot {
-        display: none;
     }
 
     .travel-map {
