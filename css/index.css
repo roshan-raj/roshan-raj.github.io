@@ -1472,6 +1472,7 @@ picture {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 18px;
+    margin-left: auto;
     font-family: var(--font-mono);
     font-size: .74rem;
     color: var(--muted);
@@ -1483,50 +1484,89 @@ picture {
     gap: 7px;
 }
 
+/* Legend keys use the same shapes and fills as the nodes */
 .key {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    border: 1.5px solid var(--border-strong);
-    background: var(--surface);
+    width: 14px;
+    height: 14px;
+    overflow: visible;
 }
 
-.key-role {
-    background: var(--accent);
-    border-color: var(--accent);
+.key-role,
+.graph-role .graph-shape {
+    fill: var(--accent);
+    stroke: var(--accent);
 }
 
-.key-concept {
-    background: var(--text);
-    border-color: var(--text);
+.key-concept,
+.graph-concept .graph-shape {
+    fill: var(--amber);
+    stroke: var(--amber);
 }
 
-.key-project {
-    background: var(--accent-soft);
-    border-color: var(--accent);
+.key-project,
+.graph-project .graph-shape {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+    stroke-width: 2px;
 }
 
-.graph-canvas {
-    min-height: 540px;
+.key-skill,
+.graph-skill .graph-shape {
+    fill: var(--surface);
+    stroke: var(--text-soft);
+    stroke-width: 1.5px;
+}
+
+.key-skill {
+    stroke-width: 2.5px;
+}
+
+.text-btn {
+    padding: 2px 0;
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 500;
+    color: var(--accent);
+    background: none;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    cursor: pointer;
+}
+
+.text-btn:hover {
+    color: var(--accent-hover);
+}
+
+.text-btn[hidden] {
+    display: none;
 }
 
 .graph-svg {
+    display: block;
     width: 100%;
+    max-height: 520px;
     -webkit-user-select: none;
     user-select: none;
 }
 
 .graph-link {
-    stroke: var(--border);
-    stroke-width: 1.2;
-    transition: stroke .25s, opacity .25s;
+    stroke: var(--accent);
+    stroke-width: 1px;
+    opacity: .35;
+    transition: opacity .2s;
 }
 
 .graph-node {
     cursor: grab;
     outline: none;
     touch-action: none;
-    transition: opacity .25s;
+    transition: opacity .2s;
+}
+
+/* Narrow screens: no dragging, so a finger on the graph still scrolls the page */
+.graph-svg.is-static .graph-node {
+    cursor: pointer;
+    touch-action: auto;
 }
 
 .graph-node.is-dragging {
@@ -1537,86 +1577,58 @@ picture {
     fill: transparent;
 }
 
-.graph-dot {
-    fill: var(--surface);
-    stroke: var(--border-strong);
-    stroke-width: 1.5;
-    transition: stroke .2s, stroke-width .2s;
-}
-
-.graph-role .graph-dot {
-    fill: var(--accent);
-    stroke: var(--accent);
-}
-
-.graph-concept .graph-dot {
-    fill: var(--text);
-    stroke: var(--text);
-}
-
-.graph-project .graph-dot {
-    fill: var(--accent-soft);
-    stroke: var(--accent);
-}
-
 .graph-label {
     font-family: var(--font-sans);
-    font-size: 11.5px;
-    font-weight: 500;
-    fill: var(--text-soft);
+    font-size: 13px;
+    font-weight: 400;
+    fill: var(--muted);
     text-anchor: middle;
     pointer-events: none;
-    /* A halo in the panel colour keeps labels readable over crossing lines */
+    /* A halo in the card colour, so lines never cut through text */
     paint-order: stroke;
     stroke: var(--surface);
-    stroke-width: 3.5px;
+    stroke-width: 4px;
     stroke-linejoin: round;
 }
 
 .graph-role .graph-label,
 .graph-concept .graph-label {
+    font-size: 15px;
     font-weight: 600;
     fill: var(--text);
 }
 
-.graph-node:hover .graph-dot,
-.graph-node.is-selected .graph-dot {
-    stroke: var(--accent);
-    stroke-width: 2.5;
+.graph-project .graph-label {
+    font-size: 14px;
+    font-weight: 500;
+    fill: var(--text);
 }
 
-.graph-concept:hover .graph-dot,
-.graph-concept.is-selected .graph-dot,
-.graph-role:hover .graph-dot,
-.graph-role.is-selected .graph-dot {
-    stroke: var(--surface);
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
-    border-radius: 50%;
+.graph-node.is-selected .graph-shape {
+    stroke: var(--text);
+    stroke-width: 3px;
 }
 
 .graph-node:focus-visible .graph-hit {
-    stroke: var(--accent);
-    stroke-width: 2;
-    stroke-dasharray: 3 3;
+    stroke: var(--text);
+    stroke-width: 2px;
 }
 
 /* With a dot picked, everything unrelated steps back */
 .graph-svg.has-focus .graph-node:not(.is-on) {
-    opacity: .16;
+    opacity: .15;
 }
 
 .graph-svg.has-focus .graph-link:not(.is-on) {
-    opacity: .25;
+    opacity: .08;
 }
 
 .graph-link.is-on {
-    stroke: var(--accent);
-    stroke-width: 1.6;
+    opacity: 1;
 }
 
 .graph-caption {
-    min-height: 4.6em;
+    min-height: 3.4em;
     padding: 16px 22px 18px;
     border-top: 1px solid var(--border);
     font-size: .95rem;
@@ -1626,6 +1638,44 @@ picture {
 .graph-caption strong {
     color: var(--text);
     font-weight: 600;
+}
+
+/* The text version: for screen readers while the graph is drawn, visible otherwise */
+.graph-list {
+    margin: 0;
+    padding: 18px 22px 20px 40px;
+    color: var(--text-soft);
+}
+
+.graph-list ul {
+    padding-left: 20px;
+}
+
+.js .skills-graph:not(.graph-fallback) .graph-list {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+html:not(.js) .graph-legend,
+html:not(.js) .graph-canvas,
+html:not(.js) .graph-caption,
+.graph-fallback .graph-legend,
+.graph-fallback .graph-canvas,
+.graph-fallback .graph-caption {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .graph-link,
+    .graph-node {
+        transition: none;
+    }
 }
 
 /* ---------- Architecture ---------- */
@@ -2785,10 +2835,6 @@ kbd {
 }
 
 @media (max-width: 599px) {
-    .graph-canvas {
-        min-height: 720px;
-    }
-
     .arch-diagram {
         padding: 22px 12px;
     }
@@ -2802,7 +2848,7 @@ kbd {
     }
 
     .graph-caption {
-        min-height: 7.5em;
+        min-height: 5.6em;
     }
 }
 

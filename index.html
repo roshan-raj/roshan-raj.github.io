@@ -29,9 +29,10 @@
     <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-    <!-- Apply saved theme before paint to avoid a flash -->
+    <!-- Mark JS as on, and apply the saved theme, before paint to avoid a flash -->
     <script>
         (function () {
+            document.documentElement.classList.add('js');
             try {
                 var t = localStorage.getItem('theme');
                 if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
@@ -274,15 +275,44 @@
                 <div class="skills-graph reveal">
                     <div class="skills-graph-head">
                         <h3 class="mini-title">How it all connects</h3>
-                        <ul class="graph-legend" aria-label="Legend">
-                            <li><span class="key key-role" aria-hidden="true"></span>Role</li>
-                            <li><span class="key key-concept" aria-hidden="true"></span>Concept</li>
-                            <li><span class="key key-project" aria-hidden="true"></span>Project</li>
-                            <li><span class="key key-skill" aria-hidden="true"></span>Skill</li>
+                        <ul class="graph-legend" aria-hidden="true">
+                            <li><svg class="key" viewBox="0 0 30 30"><circle class="key-role" cx="15" cy="15" r="13" /></svg>Role</li>
+                            <li><svg class="key" viewBox="0 0 30 30"><circle class="key-concept" cx="15" cy="15" r="9.5" /></svg>Concept</li>
+                            <li><svg class="key" viewBox="0 0 30 30"><rect class="key-project" x="4" y="4" width="22" height="22" rx="5" /></svg>Project</li>
+                            <li><svg class="key" viewBox="0 0 30 30"><circle class="key-skill" cx="15" cy="15" r="5" /></svg>Skill</li>
                         </ul>
+                        <button class="text-btn" id="skills-graph-reset" type="button" hidden>Reset layout</button>
                     </div>
                     <div class="graph-canvas" id="skills-graph"></div>
-                    <p class="graph-caption" id="skills-graph-caption" role="status" aria-live="polite">Click or tap a dot to see what it connects to. Drag to rearrange.</p>
+                    <p class="graph-caption" id="skills-graph-caption" role="status" aria-live="polite">Pick a dot to see what it connects to.</p>
+                    <!-- The graph as text: read by screen readers, and shown instead of the graph
+                         without JavaScript. Keep in step with data/graph.js and data/projects.js. -->
+                    <ul class="graph-list" id="skills-graph-list">
+                        <li>Software Engineer, 2019 – 2023. Skills: Node.js, JavaScript, MongoDB, Lambda, S3, Athena,
+                            Python.
+                            <ul>
+                                <li>Serverless, also applied in SquadFit.</li>
+                            </ul>
+                        </li>
+                        <li>Technical Engineer, 2023 – now. Skills: TypeScript, Node.js, AWS CDK, SST, EventBridge, SQS,
+                            Lambda, Neo4j, SQL, Effect-TS.
+                            <ul>
+                                <li>Serverless, also applied in SquadFit.</li>
+                                <li>Event-driven, also applied in SquadFit.</li>
+                                <li>Graph modelling.</li>
+                                <li>Infrastructure as code, also applied in SquadFit.</li>
+                            </ul>
+                        </li>
+                        <li>Projects
+                            <ul>
+                                <li>SquadFit: TypeScript, AWS CDK, Lambda, DynamoDB, Cognito, MCP.</li>
+                                <li>Social Media Tourism: Python.</li>
+                                <li>Blockchain Visualization: Blockchain.</li>
+                                <li>NodeJS Blockchain: JavaScript, Node.js, Blockchain.</li>
+                                <li>Shop Management System: SQL.</li>
+                            </ul>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </section>
