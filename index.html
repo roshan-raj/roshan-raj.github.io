@@ -516,9 +516,11 @@
         <section class="section contact" id="contact">
             <div class="container">
                 <span class="eyebrow reveal">Contact</span>
-                <h2 class="contact-title reveal">Let’s build something together.</h2>
-                <p class="contact-lede reveal">I’m always excited to collaborate on interesting projects. Feel free to
-                    reach out.</p>
+                <h2 class="contact-title reveal">Get in touch.</h2>
+                <!-- TODO(roshan): usual reply time in days (spec P1-9) -->
+                <p class="contact-lede reveal">Good reasons to write: backend or AWS architecture roles, side-project
+                    ideas, or a question about something I wrote. I usually reply within
+                    <span class="todo">N</span> days.</p>
 
                 <div class="email-row reveal">
                     <a class="contact-email" href="mailto:raj_roshan@outlook.com">
@@ -598,6 +600,8 @@
     <footer class="site-footer">
         <div class="container footer-inner">
             <p>© <span id="year">2026</span> Roshan Raj</p>
+            <!-- scripts/deploy.sh sets this month on every upload -->
+            <p>Hand-built, hosted on S3 and CloudFront. Updated <time id="updated" datetime="2026-12">December 2026</time>.</p>
             <a href="#home" class="text-link">Back to top ↑</a>
         </div>
     </footer>

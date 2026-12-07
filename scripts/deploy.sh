@@ -71,6 +71,10 @@ grep -oE '(src|href)="(css|js|data)/[^"?]+"' index.html \
     done
 rm -f "$STAMPED.bak"
 
+# The footer's "Updated <month>" line: this deploy's month
+sed -i.bak -E "s|<time id=\"updated\" datetime=\"[^\"]*\">[^<]*</time>|<time id=\"updated\" datetime=\"$(date +%Y-%m)\">$(LC_ALL=C date +'%B %Y')</time>|" "$STAMPED"
+rm -f "$STAMPED.bak"
+
 DRYRUN=()
 for arg in "$@"; do
     [ "$arg" = "--dryrun" ] && DRYRUN=(--dryrun)
