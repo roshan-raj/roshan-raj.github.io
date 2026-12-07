@@ -210,7 +210,8 @@ ol {
     list-style: none;
 }
 
-em {
+/* The one italic accent word on the page, in the hero headline */
+.hero-title em {
     font-style: italic;
     color: var(--accent);
 }
