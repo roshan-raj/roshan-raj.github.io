@@ -1,9 +1,9 @@
-// Content for the "Off the clock" section: travel map and garden log.
+// Content for the "Off the clock" section: travel map and SquadFit stats.
 //
 // Anything left empty ("" or []) shows on the page as a dashed placeholder.ß
 
 //
-// Photos: put the files in assets/travel/ or assets/garden/ and list them as
+// Photos: put the files in assets/travel/ and list them as
 //   { src: 'assets/travel/ladakh/ladakh-1.jpg', alt: 'Pangong lake at dawn' }
 // Frames are 4:5 portrait. Add focus: '50% 30%' (CSS object-position) to choose
 // which part of the photo stays in frame when it gets cropped.
@@ -81,15 +81,9 @@ window.LIFE = {
         }
     ],
 
-    garden: {
-        intro: '',                                 //  one line: what you grow and where
-        before: { src: '', alt: '', caption: '' }, //  a photo from early on
-        after: { src: '', alt: '', caption: '' },  //  the same spot later
-        // Newest first. outcome is a short word: 'thriving', 'harvested', 'lost', 'trying again'…
-        entries: [
-            { date: '', plant: '', note: '', outcome: '' }, // 
-            { date: '', plant: '', note: '', outcome: '' }, // 
-            { date: '', plant: '', note: '', outcome: '' }  // 
-        ]
+    // Weekly training stats from SquadFit. Leave endpoint empty to hide the block;
+    // see js/squadfit.js for the JSON the endpoint must return.
+    squadfit: {
+        endpoint: 'https://sgkbckuubi.execute-api.ap-south-1.amazonaws.com/public/stats'
     }
 };

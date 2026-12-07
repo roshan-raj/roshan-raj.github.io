@@ -1828,7 +1828,7 @@ em {
     border-top: 1px solid var(--border);
 }
 
-/* ---------- Off the clock: travel + garden ---------- */
+/* ---------- Off the clock: travel + SquadFit ---------- */
 
 .life-note {
     margin-top: 0;
@@ -2007,8 +2007,7 @@ em {
     grid-template-columns: 2fr 1fr 1fr;
 }
 
-.postcard-photos figure,
-.garden-photo {
+.postcard-photos figure {
     margin: 0;
 }
 
@@ -2073,98 +2072,140 @@ em {
     margin-top: 16px;
 }
 
-/* Garden */
+/* In the gym (SquadFit) */
 
-.garden {
+.squadfit {
     margin-top: clamp(40px, 5vw, 64px);
 }
 
-.garden-intro {
-    max-width: 62ch;
-    color: var(--text-soft);
+.squadfit[hidden] {
+    display: none;
 }
 
-.garden-grid {
+.sf-tiles {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: 32px;
-    margin-top: 22px;
-    align-items: start;
-}
-
-.garden-pair {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 12px;
+    margin: 0;
 }
 
-.garden-photo img,
-.garden-photo .photo-empty {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    border-radius: var(--radius-sm);
+.sf-tile {
+    padding: 16px 18px;
+    background: var(--surface);
     border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
 }
 
-.garden-photo figcaption {
-    margin-top: 8px;
+/* On a phone the tiles wrap 2 + 1: let the odd one out take the full row */
+@media (max-width: 480px) {
+    .sf-tile:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+.sf-tile dt {
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.sf-tile dd {
+    margin: 0;
+}
+
+.sf-value {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+}
+
+.sf-unit {
+    margin-left: 6px;
     font-size: .9rem;
     color: var(--text-soft);
 }
 
-.garden-photo-tag {
-    display: block;
-    margin-bottom: 2px;
-    font-family: var(--font-mono);
-    font-size: .7rem;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--accent);
-}
-
-/* Same rhythm as the experience timeline: a date column and an entry */
-.garden-log {
-    border-top: 1px solid var(--border);
-}
-
-.garden-log li {
-    display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
-    gap: 16px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.garden-date {
-    font-family: var(--font-mono);
-    font-size: .76rem;
+.sf-note {
+    font-size: .82rem;
     color: var(--muted);
-    padding-top: 3px;
 }
 
-.garden-log h4 {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: 1.1rem;
-    font-weight: 500;
+.sf-split {
+    margin: 24px 0 0;
+    max-width: 560px;
 }
 
-.garden-log p {
-    margin-top: 2px;
-    font-size: .95rem;
+.sf-split figcaption {
+    margin-bottom: 10px;
+    font-size: .9rem;
     color: var(--text-soft);
 }
 
-.garden-outcome {
+.sf-split ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sf-split li {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) 3ch;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 0;
+    font-size: .9rem;
+}
+
+.sf-name {
+    color: var(--text-soft);
+}
+
+.sf-track {
+    height: 10px;
+}
+
+.sf-bar {
+    display: block;
+    height: 100%;
+    min-width: 4px;
+    background: var(--accent);
+    border-radius: 0 4px 4px 0;
+}
+
+.sf-count {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: .8rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+}
+
+.sf-pr {
+    margin-top: 18px;
+    color: var(--text-soft);
+}
+
+.sf-pr-tag {
     display: inline-block;
-    margin-top: 8px;
+    margin-right: 8px;
     padding: 2px 10px;
     font-family: var(--font-mono);
     font-size: .72rem;
     color: var(--accent);
     background: var(--accent-soft);
     border-radius: 999px;
+}
+
+.sf-source,
+.sf-rest {
+    margin-top: 14px;
+    font-size: .82rem;
+    color: var(--muted);
 }
 
 /* Two shaded sections meet: one divider is enough */
@@ -2618,8 +2659,7 @@ kbd {
         grid-template-columns: 1fr;
     }
 
-    .travel,
-    .garden-grid {
+    .travel {
         grid-template-columns: 1fr;
     }
 
@@ -2752,11 +2792,6 @@ kbd {
 
     .postcard-photos-3 figure:first-child {
         grid-column: 1 / -1;
-    }
-
-    .garden-log li {
-        grid-template-columns: 1fr;
-        gap: 4px;
     }
 
     .hero-actions .btn {

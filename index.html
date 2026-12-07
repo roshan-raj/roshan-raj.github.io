@@ -11,7 +11,15 @@
     <meta name="theme-color" content="#0B2545" media="(prefers-color-scheme: dark)">
     <meta property="og:title" content="Roshan Raj — Software Engineer &amp; Technical Lead">
     <meta property="og:description" content="Code, Cloud & Graphs. Event-driven everything.">
-    <meta property="og:image" content="assets/logo.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://roshansidequest.com/">
+    <!-- Built by scripts/build-og-image.sh. Bump the -v1 when the card changes, so link previews refresh. -->
+    <meta property="og:image" content="https://roshansidequest.com/assets/og-image-v1.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Roshan Raj, Software Engineer &amp; Technical Lead">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://roshansidequest.com/assets/og-image-v1.jpg">
     <link rel="icon" href="favicon.ico">
 
     <!-- Apply saved theme before paint to avoid a flash -->
@@ -525,14 +533,13 @@
             </div>
         </section>
 
-        <!-- Off the clock: travel and garden (content in data/life.js) -->
+        <!-- Off the clock: travel (content in data/life.js) and SquadFit stats -->
         <section class="section section-alt" id="life">
             <div class="container">
                 <header class="section-head section-head-wide reveal">
                     <span class="eyebrow">06 — Off the clock</span>
                     <h2>Mountains, ruins, rain-forest and the sea.</h2>
-                    <p class="head-note life-note">Where I go when I’m not building systems, and what’s growing at
-                        home.</p>
+                    <p class="head-note life-note">Where I go when I’m not building systems.</p>
                 </header>
 
                 <div class="travel reveal">
@@ -545,9 +552,11 @@
                     </div>
                 </div>
 
-                <div class="garden reveal">
-                    <h3 class="mini-title">Garden log</h3>
-                    <div id="garden"></div>
+                <!-- Weekly training stats from SquadFit (js/squadfit.js). Hidden until
+                     data/life.js sets squadfit.endpoint. -->
+                <div class="squadfit reveal" id="squadfit-block" hidden>
+                    <h3 class="mini-title">In the gym</h3>
+                    <div id="squadfit" aria-live="polite"></div>
                 </div>
             </div>
         </section>
@@ -678,6 +687,7 @@
     <script src="js/architecture.js"></script>
     <script src="js/graph.js"></script>
     <script src="js/life.js"></script>
+    <script src="js/squadfit.js"></script>
     <script src="js/palette.js"></script>
 </body>
 

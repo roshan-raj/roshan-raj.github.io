@@ -1,4 +1,4 @@
-/* "Off the clock": a travel map with postcards, and a garden log.
+/* "Off the clock": a travel map with postcards.
    Content lives in data/life.js. Empty fields render as dashed placeholders. */
 (() => {
     'use strict';
@@ -7,7 +7,6 @@
     const mapHost = document.getElementById('travel-map');
     const tabs = document.getElementById('travel-tabs');
     const card = document.getElementById('postcard');
-    const gardenHost = document.getElementById('garden');
     if (!data || !mapHost || !card) return;
 
     const esc = (str) => String(str ?? '').replace(/[&<>"']/g, (c) => ({
@@ -153,35 +152,4 @@
     };
 
     select(data.places[0] && data.places[0].id);
-
-    /* ---------- Garden ---------- */
-
-    const g = data.garden;
-    if (gardenHost && g) {
-        const pair = (side, label) => `
-            <figure class="garden-photo">
-                ${photo(g[side], label)}
-                <figcaption><span class="garden-photo-tag">${label}</span>${text(g[side] && g[side].caption, 'Add a caption')}</figcaption>
-            </figure>`;
-
-        gardenHost.innerHTML = `
-            <p class="garden-intro">${text(g.intro, 'Add a line on what you grow and where')}</p>
-            <div class="garden-grid">
-                <div class="garden-pair">
-                    ${pair('before', 'Before')}
-                    ${pair('after', 'After')}
-                </div>
-                <ol class="garden-log">
-                    ${(g.entries || []).map((e) => `
-                    <li>
-                        <p class="garden-date">${text(e.date, 'Date')}</p>
-                        <div>
-                            <h4>${text(e.plant, 'Plant')}</h4>
-                            <p>${text(e.note, 'What you planted and how it went')}</p>
-                            ${e.outcome ? `<span class="garden-outcome">${esc(e.outcome)}</span>` : ''}
-                        </div>
-                    </li>`).join('')}
-                </ol>
-            </div>`;
-    }
 })();
