@@ -4,6 +4,40 @@
             Powder Blue #8DA9C4 · Mint Cream #EEF4ED
    ========================================================================== */
 
+/* Self-hosted fonts (fonts/): Latin only, variable files cut down to the weights the
+   site uses. Fraunces keeps its optical-size axis, so headlines look as before. */
+@font-face {
+    font-family: "Fraunces";
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url("../fonts/fraunces.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Fraunces";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/fraunces-italic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url("../fonts/inter.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 400 500;
+    font-display: swap;
+    src: url("../fonts/jetbrains-mono.woff2") format("woff2");
+}
+
 :root {
     /* Navy & Mint Cream — light */
     --bg-primary: #EEF4ED;

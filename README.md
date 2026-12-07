@@ -4,7 +4,7 @@ A modern, interactive portfolio website for Roshan Raj, showcasing skills, exper
 
 ## Features
 
-- **"Warm Studio" design:** Cream canvas, espresso type and a terracotta accent, set in Fraunces, Inter and JetBrains Mono.
+- **Design:** light sage and navy, set in Fraunces, Inter and JetBrains Mono, self-hosted from `fonts/` (Latin only, cut down to the weights in use).
 - **Light & dark themes:** Follows the system preference, with a toggle that remembers your choice (warm espresso dark mode).
 - **Editorial layout:** Hero with an at-a-glance facts strip, About plus toolkit, Experience timeline, Projects, Writing and Contact.
 - **Projects from data:** Project cards are rendered from [`data/projects.js`](data/projects.js).
