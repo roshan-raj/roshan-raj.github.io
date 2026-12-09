@@ -23,11 +23,12 @@ EXCLUDES=(
     --exclude "*.HEIC"
 )
 
-# data/life.js holds drafts until the TODOs are filled in; don't publish them by accident.
-# Set ALLOW_DRAFTS=1 to deploy anyway.
-if grep -q "TODO" data/life.js 2>/dev/null && [ "${ALLOW_DRAFTS:-0}" != "1" ]; then
-    echo "data/life.js still has TODO placeholders:" >&2
-    grep -n "TODO" data/life.js | head -5 >&2
+# TODO(roshan) markers stand for facts still to be filled in (job title, numbers, dates);
+# don't publish them by accident. Set ALLOW_DRAFTS=1 to deploy anyway.
+DRAFT_FILES=(index.html resume.html data/*.js)
+if grep -q "TODO" "${DRAFT_FILES[@]}" 2>/dev/null && [ "${ALLOW_DRAFTS:-0}" != "1" ]; then
+    echo "These files still have TODO placeholders:" >&2
+    grep -n "TODO" "${DRAFT_FILES[@]}" | cut -c1-160 | head -20 >&2
     echo "Fill them in, or run with ALLOW_DRAFTS=1 to deploy anyway." >&2
     exit 1
 fi
@@ -68,6 +69,10 @@ grep -oE '(src|href)="(css|js|data)/[^"?]+"' index.html \
         version="$(shasum "$asset" | cut -c1-8)"
         sed -i.bak "s|\"$asset\"|\"$asset?v=$version\"|g" "$STAMPED"
     done
+rm -f "$STAMPED.bak"
+
+# The footer's "Updated <month>" line: this deploy's month
+sed -i.bak -E "s|<time id=\"updated\" datetime=\"[^\"]*\">[^<]*</time>|<time id=\"updated\" datetime=\"$(date +%Y-%m)\">$(LC_ALL=C date +'%B %Y')</time>|" "$STAMPED"
 rm -f "$STAMPED.bak"
 
 DRYRUN=()

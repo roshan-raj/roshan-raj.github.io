@@ -21,7 +21,6 @@ window.LIFE = {
             month: 'August 2026',
             postcard: 'Thin air, huge sky.',
             memory: 'Zero humidity, crisp mountain silence, and seeing the entire valley glow after dark.',
-            tags: ['trek'],                    
             photos: [
                 { src: 'assets/travel/ladakh/ladakh-1.jpg', alt: 'Standing on a stone path below Leh Palace under a bright blue sky', focus: '50% 30%' },
                 { src: 'assets/travel/ladakh/ladakh-2.jpg', alt: 'Leh lit up at night beneath moonlit clouds and dark mountains', focus: '50% 60%' }
@@ -35,7 +34,6 @@ window.LIFE = {
             month: 'July 2024',
             postcard: 'Living root bridges and non-stop rain.',
             memory: 'Clouds spilling over the cliffs, waterfalls everywhere, and crossing a bridge grown from living roots.',
-            tags: ['caves'],                       
             photos: [
                 { src: 'assets/travel/meghalaya/meghalaya-1.jpg', alt: 'Cloud drifting below green cliffs streaked with waterfalls, bamboo in the foreground', focus: '62% 50%' },
                 { src: 'assets/travel/meghalaya/meghalaya-2.jpg', alt: 'Crossing a living root bridge above a forest stream', focus: '50% 35%' }
@@ -50,7 +48,6 @@ window.LIFE = {
             month: '',                             
             postcard: '',                          
             memory: '',                            
-            tags: ['beaches'],                     
             photos: []                             
         },
         {
@@ -61,7 +58,6 @@ window.LIFE = {
             month: 'October 2023',
             postcard: 'Granite boulders, golden hour.',
             memory: 'Intricate Vijayanagara stonework at Vittala Temple and sunset views over the Virupaksha gopuram.',
-            tags: ['ruins'],                       // ß draft
             photos: [
                 { src: 'assets/travel/hampi/hampi-1.jpg', alt: 'The stone chariot at Vittala Temple, with boulder hills behind' },
                 { src: 'assets/travel/hampi/hampi-2.jpg', alt: 'Virupaksha Temple tower and ruins at sunset, seen from Hemakuta Hill' }
@@ -76,7 +72,6 @@ window.LIFE = {
             month: 'September 2025',
             postcard: '',
             memory: '',
-            tags: ['diving'],
             photos: [
                 { src: 'assets/travel/andaman/andaman-1.jpg', alt: 'Bleached driftwood on a white-sand beach, turquoise waves under heavy storm clouds', focus: '72% 50%' },
                 { src: 'assets/travel/andaman/andaman-2.jpg', alt: 'A natural rock arch framing a cloudy sky above a boulder-strewn shore' }

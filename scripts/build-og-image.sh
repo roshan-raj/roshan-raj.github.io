@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Render the 1200×630 link-preview card from scripts/og-image.html with headless Chrome.
 #
-#   scripts/build-og-image.sh          writes assets/og-image-v1.jpg
-#   VERSION=v2 scripts/build-og-image.sh
+#   scripts/build-og-image.sh          writes assets/og-image-v2.jpg
+#   VERSION=v3 scripts/build-og-image.sh
 #
 # When the card changes, bump VERSION and update the og:image / twitter:image tags in
 # index.html: LinkedIn and WhatsApp cache previews by URL for days, so a new file name
@@ -14,7 +14,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
-VERSION="${VERSION:-v1}"
+VERSION="${VERSION:-v2}"
 OUT="assets/og-image-$VERSION.jpg"
 
 if [ ! -x "$CHROME" ]; then
@@ -40,4 +40,7 @@ if [ "$size" != "1200x630" ]; then
 fi
 
 sips -s format jpeg -s formatOptions 85 "$TMP/og.png" --out "$OUT" >/dev/null
-echo "Wrote $OUT ($(du -k "$OUT" | cut -f1) KB)"
+kb="$(du -k "$OUT" | cut -f1)"
+echo "Wrote $OUT ($kb KB)"
+# LinkedIn and WhatsApp skip large previews; keep it well under 300 KB
+[ "$kb" -lt 300 ] || { echo "Warning: $OUT is over 300 KB" >&2; exit 1; }

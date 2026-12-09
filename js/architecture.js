@@ -29,7 +29,7 @@
     const byId = new Map(data.nodes.map((n) => [n.id, n]));
 
     let boxes = new Map();   // id -> { x, y, w, h, cx, cy }
-    let nodeEls = new Map(); // id -> <g>
+    let nodeEls = new Map(); // id -> <button>
     let edgeEls = new Map(); // "from>to" -> <path>
     let dot = null;
     let selectedId = data.nodes[0].id;
@@ -82,19 +82,28 @@
 
     /* ---------- Render ---------- */
 
+    // The boxes are real <button>s laid over the SVG, which draws only the arrows and
+    // the travelling dot. Positions are percentages of the drawing, and --arch-scale
+    // keeps the button text in proportion as the drawing shrinks.
+    let stage = null;
+    const rescale = () => {
+        if (stage) stage.style.setProperty('--arch-scale', String(stage.clientWidth / Number(stage.dataset.width)));
+    };
+    new ResizeObserver(rescale).observe(host);
+
     const render = () => {
         const { boxes: next, width, height } = layout();
         boxes = next;
         nodeEls = new Map();
         edgeEls = new Map();
+        const pct = (v, of) => `${((v / of) * 100).toFixed(3)}%`;
 
-        const svg = el('svg', {
-            viewBox: `0 0 ${width} ${height}`,
-            class: 'arch-svg',
-            role: 'group',
-            'aria-label': 'Event flow: producer, event bus, rule, queue, Lambda consumer and graph store, with a dead-letter queue and an idempotency table as side branches'
-        });
-        svg.style.maxWidth = `${Math.round(width * 1.2)}px`;
+        stage = document.createElement('div');
+        stage.className = 'arch-stage';
+        stage.dataset.width = String(width);
+        stage.style.maxWidth = `${Math.round(width * 1.2)}px`;
+
+        const svg = el('svg', { viewBox: `0 0 ${width} ${height}`, class: 'arch-svg', 'aria-hidden': 'true' });
 
         const defs = el('defs');
         const marker = el('marker', {
@@ -115,38 +124,52 @@
             edgeEls.set(`${e.from}>${e.to}`, path);
             svg.appendChild(path);
         });
+        stage.appendChild(svg);
 
+        const group = document.createElement('div');
+        group.className = 'arch-nodes';
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-label', 'Event flow: producer, event bus, rule, queue, Lambda consumer and graph store, with a dead-letter queue and an idempotency table as side branches. Pick a box to read about it below.');
         data.nodes.forEach((n) => {
             const b = boxes.get(n.id);
-            const g = el('g', {
-                class: 'arch-node',
-                tabindex: 0,
-                role: 'button',
-                'aria-label': `${n.label}, ${n.sub}`,
-                'data-id': n.id
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'arch-node';
+            button.dataset.id = n.id;
+            button.setAttribute('aria-label', `${n.label}, ${n.sub}`);
+            button.setAttribute('aria-pressed', 'false');
+            button.setAttribute('aria-controls', 'arch-card');
+            Object.assign(button.style, {
+                left: pct(b.x, width), top: pct(b.y, height), width: pct(b.w, width), height: pct(b.h, height)
             });
-            g.appendChild(el('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 12 }));
-            g.appendChild(el('text', { x: b.cx, y: b.cy - 3, class: 'arch-label' }, n.label));
-            g.appendChild(el('text', { x: b.cx, y: b.cy + 15, class: 'arch-sub' }, n.sub));
+            const label = document.createElement('span');
+            label.className = 'arch-label';
+            label.textContent = n.label;
+            const sub = document.createElement('span');
+            sub.className = 'arch-sub';
+            sub.textContent = n.sub;
+            button.append(label, sub);
 
             const pick = () => select(n.id);
-            g.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') pick(); });
-            g.addEventListener('click', pick);
-            g.addEventListener('focus', pick);
-            g.addEventListener('keydown', (ev) => {
-                if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); }
-            });
+            button.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') pick(); });
+            button.addEventListener('click', pick);
+            button.addEventListener('focus', pick);
 
-            nodeEls.set(n.id, g);
-            svg.appendChild(g);
+            nodeEls.set(n.id, button);
+            group.appendChild(button);
         });
+        stage.appendChild(group);
 
-        dot = el('g', { class: 'arch-dot', 'aria-hidden': 'true' });
+        // The dot travels above the boxes, so it gets its own layer
+        const top = el('svg', { viewBox: `0 0 ${width} ${height}`, class: 'arch-svg arch-dot-layer', 'aria-hidden': 'true' });
+        dot = el('g', { class: 'arch-dot' });
         dot.appendChild(el('circle', { r: 13, class: 'arch-dot-halo' }));
         dot.appendChild(el('circle', { r: 5.5, class: 'arch-dot-core' }));
-        svg.appendChild(dot);
+        top.appendChild(dot);
+        stage.appendChild(top);
 
-        host.replaceChildren(svg);
+        host.replaceChildren(stage);
+        rescale();
         select(selectedId);
     };
 
@@ -154,7 +177,10 @@
         const n = byId.get(id);
         if (!n) return;
         selectedId = id;
-        nodeEls.forEach((g, key) => g.classList.toggle('is-selected', key === id));
+        nodeEls.forEach((button, key) => {
+            button.classList.toggle('is-selected', key === id);
+            button.setAttribute('aria-pressed', String(key === id));
+        });
         card.title.textContent = n.label;
         card.sub.textContent = n.sub;
         card.what.textContent = n.what;
