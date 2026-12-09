@@ -47,10 +47,8 @@ window.PROJECTS = [
         "problem": "Fitness trackers are built for one person, but habits stick better with friends. SquadFit gives a friend group shared workouts, meal logs, streaks and a leaderboard.",
         "learned": "Adding an MCP server taught me to treat an AI assistant as one more API client: same auth, same validation, no special trust.",
         "diagram": ["Web app or AI assistant", "Cognito", "Lambda", "DynamoDB"],
-        // TODO(roshan): add assets/squadfit-screenshot.webp, 1600 px wide (spec P2-1), plus an
-        // 800 px copy for imageSrcset, so no screen downloads more than twice what it shows
-        "image": "",
-        "imageSrcset": "",
+        "image": "assets/squadfit-screenshot.webp",
+        "imageSrcset": "assets/squadfit-screenshot-800.webp 800w, assets/squadfit-screenshot.webp 1600w",
         "stack": ["TypeScript", "Next.js", "AWS CDK", "DynamoDB", "MCP"],
         "technologies": [
             "TypeScript",
