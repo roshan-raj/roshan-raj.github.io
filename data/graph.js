@@ -25,10 +25,10 @@ window.SKILL_GRAPH = {
 
     // Ways of building, each linked to the roles and projects where they were applied
     concepts: {
-        'Serverless': ['Technical Engineer', 'Software Engineer', 'SquadFit'],
+        'Serverless': ['Technical Engineer', 'Software Engineer', 'SquadFit', 'LatentFader'],
         'Event-driven': ['Technical Engineer', 'SquadFit'],
         'Graph modelling': ['Technical Engineer'],
-        'Infrastructure as code': ['Technical Engineer', 'SquadFit']
+        'Infrastructure as code': ['Technical Engineer', 'SquadFit', 'LatentFader']
     },
 
     // Jobs, each linked to the skills used there. The graph reads left (side: 'left')
