@@ -20,7 +20,7 @@ window.PROJECTS = [
     {
         "title": "LatentFader",
         "featured": true,
-        "problem": "Changing how a language model sounds usually means rewriting the prompt or retraining it. LatentFader does it with three faders, for concise, funny and technical, that push the model's internal state along a learned direction, and a map that shows where each mix lands.",
+        "problem": "Changing how a language model sounds usually means rewriting the prompt or retraining it. LatentFader does it with three faders, for concise, funny and technical, that push the model's internal state along a direction found from paired prompts, and a map that shows where each mix lands.",
         // TODO(roshan): a draft from the README's findings; put it in your own words
         "learned": "A style is a direction you can find with plain averages: the gap between two sets of internal states at one layer was enough to steer the model, until about three-quarters of the way up, where answers fall apart.",
         "diagram": ["Paired prompts", "Mean difference", "h + α·v", "Steered answer"],
