@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "fraunces",
+        "createdAt": "2026-12-09T07:51:23.965Z",
+        "reason": "Claude: site type system is Fraunces/Inter/JetBrains Mono, self-hosted per README and commit 5e4c07e; og card matches it"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-09T07:51:23.979Z",
+        "reason": "Claude: site type system is Fraunces/Inter/JetBrains Mono, self-hosted per README and commit 5e4c07e; og card matches it"
+      }
+    ]
+  }
+}
