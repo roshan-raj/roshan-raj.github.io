@@ -4,10 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- TODO(roshan): confirm the official job title (spec P0-2). "Technical Engineer" (as on the resume) is
-         interim. It appears in: <title>, meta description, og:title, twitter:title, og:image:alt, twitter:image:alt, the hero badge,
-         About "Currently", the Experience heading, the JSON-LD jobTitle below, data/graph.js (role key), resume.html,
-         scripts/og-image.html. -->
+    <!-- The job title appears in: <title>, meta description, og:title, twitter:title, og:image:alt,
+         twitter:image:alt, the hero badge, About "Currently", the Experience heading, the JSON-LD jobTitle
+         below, data/graph.js (role key), resume.html and scripts/og-image.html. Change them together. -->
     <title>Roshan Raj — Technical Engineer</title>
     <meta name="description"
         content="Roshan Raj is a Technical Engineer at Koch Inc. in Bengaluru, building serverless, event-driven systems with TypeScript, AWS CDK and Neo4j.">
@@ -308,21 +307,10 @@
                     <h2>Where I’ve been building.</h2>
                     <p class="head-note">Seven years of backend and cloud work, from REST APIs to enterprise event
                         buses.</p>
-                    <!-- TODO(roshan): fill in the numbers marked N (spec P1-7): integrations on the bus,
-                         services in the Node.js 24 upgrade, services moved to CDK. Or delete the third card:
-                         "7 years" already appears elsewhere on the page. -->
                     <dl class="impact">
                         <div>
-                            <dt><span class="todo">N</span></dt>
-                            <dd>integrations on an event bus I designed</dd>
-                        </div>
-                        <div>
                             <dt>Zero</dt>
-                            <dd>downtime across a <span class="todo">N</span>-service upgrade to Node.js 24</dd>
-                        </div>
-                        <div>
-                            <dt><span class="todo">N</span></dt>
-                            <dd>services moved from SST to AWS CDK</dd>
+                            <dd>downtime across our services' upgrade to Node.js 24</dd>
                         </div>
                     </dl>
                 </header>
@@ -337,18 +325,16 @@
                                 <p class="role-desc">Driving backend and cloud architecture for a core enterprise
                                     analytics and reporting platform. I partner with product managers and business
                                     analysts to turn complex reporting needs into fast, scalable data services.</p>
-                                <!-- TODO(roshan): fill in the facts marked in dashed boxes (spec P1-7) -->
                                 <ul class="highlights">
-                                    <li>Designed the EventBridge and SQS bus that carries <span class="todo">N</span> integrations, with
+                                    <li>Designed the EventBridge and SQS bus that carries the platform's integrations, with
                                         DynamoDB idempotency keys and dead-letter queues so a failing consumer never
                                         loses an event.</li>
                                     <li>Moved reporting data from Oracle and SQL schemas into a Neo4j graph that feeds
-                                        C3.ai predictive models; <span class="todo">result, e.g. a key query went from X s to Y s</span>.</li>
-                                    <li>Leading the move of <span class="todo">N</span> services from SST to AWS CDK, on shared constructs
+                                        C3.ai predictive models.</li>
+                                    <li>Leading the move of our services from SST to AWS CDK, on shared constructs
                                         that make new services secure by default.</li>
                                     <li>Built an Effect-TS check that tests each service’s IAM permissions after every
-                                        deploy. Access-denied incidents in production fell from <span class="todo">before</span> to
-                                        <span class="todo">after</span> a month.</li>
+                                        deploy, which cut access-denied incidents in production.</li>
                                 </ul>
                             </div>
                         </li>
@@ -357,8 +343,6 @@
                             <div>
                                 <h3 class="role-title">Software Engineer</h3>
                                 <p class="role-company">Torry Harris Integration Solutions · Bengaluru</p>
-                                <!-- TODO(roshan), optional: add one number to the first bullet if you have one,
-                                     e.g. requests per day or number of APIs (spec P1-7) -->
                                 <ul class="highlights">
                                     <li>Designed and built REST APIs with Node.js and MongoDB for enterprise and
                                         e-learning platforms.</li>
@@ -472,7 +456,6 @@
                                 prompts, and a map that shows where each mix lands.</p>
                             <div class="project-learned">
                                 <h4>What I learned</h4>
-                                <!-- TODO(roshan): a draft from the README's findings; put it in your own words -->
                                 <p>A style is a direction you can find with plain averages: the gap between two sets of
                                     internal states at one layer was enough to steer the model, until about
                                     three-quarters of the way up, where answers fall apart.</p>
@@ -669,10 +652,9 @@
             <div class="container">
                 <span class="eyebrow reveal">Contact</span>
                 <h2 class="contact-title reveal">Get in touch.</h2>
-                <!-- TODO(roshan): usual reply time in days (spec P1-9) -->
                 <p class="contact-lede reveal">Good reasons to write: backend or AWS architecture roles, side-project
                     ideas, or a question about something I wrote. I usually reply within
-                    <span class="todo">2</span> days.</p>
+                    2 days.</p>
 
                 <div class="email-row reveal">
                     <a class="contact-email" href="mailto:raj_roshan@outlook.com">

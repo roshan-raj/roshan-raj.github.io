@@ -1,6 +1,6 @@
 // Content for the "Off the clock" section: travel map and SquadFit stats.
 //
-// Anything left empty ("" or []) shows on the page as a dashed placeholder.ß
+// Anything left empty ("" or []) shows on the page as a dashed placeholder.
 
 //
 // Photos: put the files in assets/travel/ and list them as

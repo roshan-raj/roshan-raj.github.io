@@ -21,7 +21,6 @@ window.PROJECTS = [
         "title": "LatentFader",
         "featured": true,
         "problem": "Changing how a language model sounds usually means rewriting the prompt or retraining it. LatentFader does it with three faders, for concise, funny and technical, that push the model's internal state along a direction found from paired prompts, and a map that shows where each mix lands.",
-        // TODO(roshan): a draft from the README's findings; put it in your own words
         "learned": "A style is a direction you can find with plain averages: the gap between two sets of internal states at one layer was enough to steer the model, until about three-quarters of the way up, where answers fall apart.",
         "diagram": ["Paired prompts", "Mean difference", "h + α·v", "Steered answer"],
         "image": "assets/latentfader-screenshot.webp",
@@ -63,10 +62,10 @@ window.PROJECTS = [
         "liveUrl": "https://squadfit.roshansidequest.com/",
         "writeupUrl": "https://dev.to/roshanraj/i-built-a-gym-tracker-for-my-friends-then-gave-it-an-ai-coach-via-mcp-i6b"
     },
-    // TODO(roshan): the year each earlier project was built (spec P2-1); null shows a placeholder
+    // Years are from each repository's creation date on GitHub
     {
         "title": "Social Media Tourism",
-        "year": null,
+        "year": 2022,
         "problem": "An aviation company was cold-calling customers. This predicts which social-network users are likely to buy a ticket, so ads go only to them.",
         "technologies": [
             "Python",
@@ -79,7 +78,7 @@ window.PROJECTS = [
     },
     {
         "title": "Blockchain Visualization",
-        "year": null,
+        "year": 2018,
         "problem": "Proof-of-work is hard to picture from text alone. This computer-graphics project animates how a block is mined and added to the chain.",
         "technologies": [
             "C++",
@@ -90,7 +89,7 @@ window.PROJECTS = [
     },
     {
         "title": "NodeJS Blockchain",
-        "year": null,
+        "year": 2018,
         "problem": "A small blockchain with proof-of-work, written to understand the fundamentals by building them.",
         "technologies": [
             "JavaScript",
@@ -101,7 +100,7 @@ window.PROJECTS = [
     },
     {
         "title": "Shop Management System",
-        "year": null,
+        "year": 2018,
         "problem": "Lets shopkeepers list products and customers buy them, with home delivery or in-store pickup.",
         "technologies": [
             "Full Stack",

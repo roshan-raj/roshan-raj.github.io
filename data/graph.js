@@ -13,7 +13,7 @@
 // for screen readers and for visitors without JavaScript. Keep the two in step.
 window.SKILL_GRAPH = {
     // Every skill that can appear as a dot. Names must match projects.js exactly.
-    // TODO(roshan): confirm the pruning (spec P1-1). Dropped as one-link skills: EC2, C++, pandas, Next.js.
+    // Skills with only one link are left out: EC2, C++, pandas, Next.js.
     // SQL stays: it is the only link of Shop Management System.
     skills: [
         'TypeScript', 'Node.js', 'JavaScript', 'Python', 'SQL',
@@ -38,11 +38,10 @@ window.SKILL_GRAPH = {
         'Software Engineer': {
             period: '2019 – 2023',
             side: 'left',
-            // TODO(roshan): Python links here so the Social Media Tourism project joins the graph
-            // (spec P1-1 {{CHOICE}}); the alternative is a "Data science, UT Austin PGP" project node.
+            // Python links here so the Social Media Tourism project joins the graph
             skills: ['Node.js', 'JavaScript', 'MongoDB', 'Lambda', 'S3', 'Athena', 'Python']
         },
-        // TODO(roshan): this key is the job title (spec P0-2), also used in concepts above
+        // This key is the job title, also used in concepts above
         'Technical Engineer': {
             period: '2023 – now',
             side: 'right',
