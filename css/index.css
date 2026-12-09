@@ -948,6 +948,10 @@ picture {
     transform: none;
 }
 
+.project-feature + .project-feature {
+    margin-top: 28px;
+}
+
 .project-media {
     display: grid;
     align-content: center;

@@ -24,9 +24,9 @@ resume.html         printable resume (resume.pdf is built from it)
 robots.txt, sitemap.xml
 css/index.css       all styles, light and dark
 fonts/              Fraunces, Inter and JetBrains Mono, self-hosted (Latin, weights in use)
-assets/             avatar sizes, icons, link-preview card, travel photos
+assets/             avatar sizes, icons, link-preview card, project screenshots, travel photos
 data/
-    projects.js     the featured project and "Earlier work"
+    projects.js     the featured projects and "Earlier work"
     graph.js        skills, concepts and roles for the "How it all connects" graph
     architecture.js the Architecture walkthrough
     life.js         trips for "Off the clock"

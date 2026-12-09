@@ -18,15 +18,37 @@
 // The skills graph (data/graph.js) reads title and technologies from here too.
 window.PROJECTS = [
     {
+        "title": "LatentFader",
+        "featured": true,
+        "problem": "Changing how a language model sounds usually means rewriting the prompt or retraining it. LatentFader does it with three faders, for concise, funny and technical, that push the model's internal state along a direction found from paired prompts, and a map that shows where each mix lands.",
+        // TODO(roshan): a draft from the README's findings; put it in your own words
+        "learned": "A style is a direction you can find with plain averages: the gap between two sets of internal states at one layer was enough to steer the model, until about three-quarters of the way up, where answers fall apart.",
+        "diagram": ["Paired prompts", "Mean difference", "h + α·v", "Steered answer"],
+        "image": "assets/latentfader-screenshot.webp",
+        "imageSrcset": "assets/latentfader-screenshot-800.webp 800w, assets/latentfader-screenshot.webp 1600w",
+        "stack": ["Python", "Qwen2.5-3B", "RunPod", "React", "SST"],
+        "technologies": [
+            "Python",
+            "TypeScript",
+            "Qwen2.5-3B",
+            "RunPod",
+            "Lambda",
+            "DynamoDB",
+            "S3",
+            "React",
+            "SST"
+        ],
+        "githubUrl": "https://github.com/roshan-raj/LatentFader",
+        "liveUrl": "https://latentfader.roshansidequest.com/"
+    },
+    {
         "title": "SquadFit",
         "featured": true,
         "problem": "Fitness trackers are built for one person, but habits stick better with friends. SquadFit gives a friend group shared workouts, meal logs, streaks and a leaderboard.",
         "learned": "Adding an MCP server taught me to treat an AI assistant as one more API client: same auth, same validation, no special trust.",
         "diagram": ["Web app or AI assistant", "Cognito", "Lambda", "DynamoDB"],
-        // TODO(roshan): add assets/squadfit-screenshot.webp, 1600 px wide (spec P2-1), plus an
-        // 800 px copy for imageSrcset, so no screen downloads more than twice what it shows
-        "image": "",
-        "imageSrcset": "",
+        "image": "assets/squadfit-screenshot.webp",
+        "imageSrcset": "assets/squadfit-screenshot-800.webp 800w, assets/squadfit-screenshot.webp 1600w",
         "stack": ["TypeScript", "Next.js", "AWS CDK", "DynamoDB", "MCP"],
         "technologies": [
             "TypeScript",

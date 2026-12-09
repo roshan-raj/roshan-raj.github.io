@@ -273,20 +273,21 @@
                         <li>Software Engineer, 2019 – 2023. Skills: Node.js, JavaScript, MongoDB, Lambda, S3, Athena,
                             Python.
                             <ul>
-                                <li>Serverless, also applied in SquadFit.</li>
+                                <li>Serverless, also applied in SquadFit and LatentFader.</li>
                             </ul>
                         </li>
                         <li>Technical Engineer, 2023 – now. Skills: TypeScript, Node.js, AWS CDK, SST, EventBridge, SQS,
                             Lambda, Neo4j, SQL, Effect-TS.
                             <ul>
-                                <li>Serverless, also applied in SquadFit.</li>
+                                <li>Serverless, also applied in SquadFit and LatentFader.</li>
                                 <li>Event-driven, also applied in SquadFit.</li>
                                 <li>Graph modelling.</li>
-                                <li>Infrastructure as code, also applied in SquadFit.</li>
+                                <li>Infrastructure as code, also applied in SquadFit and LatentFader.</li>
                             </ul>
                         </li>
                         <li>Projects
                             <ul>
+                                <li>LatentFader: Python, TypeScript, Lambda, DynamoDB, S3, SST.</li>
                                 <li>SquadFit: TypeScript, AWS CDK, Lambda, DynamoDB, Cognito, MCP.</li>
                                 <li>Social Media Tourism: Python.</li>
                                 <li>Blockchain Visualization: Blockchain.</li>
@@ -462,6 +463,27 @@
                 <!-- Without JavaScript: the same projects as data/projects.js, as plain text.
                      Keep in step with that file. -->
                 <noscript>
+                    <article class="project project-feature">
+                        <div class="project-body">
+                            <h3 class="project-title">LatentFader</h3>
+                            <p class="project-desc">Changing how a language model sounds usually means rewriting the
+                                prompt or retraining it. LatentFader does it with three faders, for concise, funny and
+                                technical, that push the model's internal state along a direction found from paired
+                                prompts, and a map that shows where each mix lands.</p>
+                            <div class="project-learned">
+                                <h4>What I learned</h4>
+                                <!-- TODO(roshan): a draft from the README's findings; put it in your own words -->
+                                <p>A style is a direction you can find with plain averages: the gap between two sets of
+                                    internal states at one layer was enough to steer the model, until about
+                                    three-quarters of the way up, where answers fall apart.</p>
+                            </div>
+                            <p class="project-stack">Python · Qwen2.5-3B · RunPod · React · SST</p>
+                            <p class="project-links">
+                                <a class="text-link" href="https://latentfader.roshansidequest.com/">Live site ↗</a>
+                                <a class="text-link" href="https://github.com/roshan-raj/LatentFader">Code ↗</a>
+                            </p>
+                        </div>
+                    </article>
                     <article class="project project-feature">
                         <div class="project-body">
                             <h3 class="project-title">SquadFit</h3>
@@ -650,7 +672,7 @@
                 <!-- TODO(roshan): usual reply time in days (spec P1-9) -->
                 <p class="contact-lede reveal">Good reasons to write: backend or AWS architecture roles, side-project
                     ideas, or a question about something I wrote. I usually reply within
-                    <span class="todo">N</span> days.</p>
+                    <span class="todo">2</span> days.</p>
 
                 <div class="email-row reveal">
                     <a class="contact-email" href="mailto:raj_roshan@outlook.com">
@@ -731,7 +753,7 @@
         <div class="container footer-inner">
             <p>© <span id="year">2026</span> Roshan Raj</p>
             <!-- scripts/deploy.sh sets this month on every upload -->
-            <p>Hand-built, hosted on S3 and CloudFront. Updated <time id="updated" datetime="2026-12">December 2026</time>.</p>
+            <p>Updated <time id="updated" datetime="2026-12">December 2026</time>.</p>
             <a href="#home" class="text-link">Back to top ↑</a>
         </div>
     </footer>
