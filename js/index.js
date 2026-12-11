@@ -70,7 +70,8 @@
             return;
         }
         if (e.key !== 'Tab') return;
-        const stops = [menuToggle, ...nav.querySelectorAll('a')];
+        // Only links that are shown: the menu's Résumé link appears on narrow phones only
+        const stops = [menuToggle, ...[...nav.querySelectorAll('a')].filter((a) => a.getClientRects().length)];
         const at = stops.indexOf(document.activeElement);
         const next = at === -1 ? 0 : (at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length;
         e.preventDefault();
@@ -82,25 +83,6 @@
             setMenu(false);
         }
     });
-
-    /* ---------- Reveal on scroll ---------- */
-
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-    const observeReveals = (scope = document) => {
-        scope.querySelectorAll('.reveal:not(.visible)').forEach((el) => revealObserver.observe(el));
-    };
-
-    // Stagger the hero entrance
-    document.querySelectorAll('.hero .reveal').forEach((el, i) => el.style.setProperty('--delay', `${i * 90}ms`));
-    observeReveals();
 
     /* ---------- Active nav link ---------- */
 
@@ -160,7 +142,7 @@
         </ol>` : '');
 
     const featuredCard = (p) => `
-        <article class="project project-feature reveal">
+        <article class="project project-feature">
             <div class="project-body">
                 <h3 class="project-title">${escapeHtml(p.title)}</h3>
                 <p class="project-desc">${escapeHtml(p.problem || '')}</p>
@@ -198,7 +180,6 @@
 
     if (featuredHost && featured.length) {
         featuredHost.innerHTML = featured.map(featuredCard).join('');
-        observeReveals(featuredHost);
     }
     if (earlierWrap && earlier.length) {
         earlierList.innerHTML = earlier.map(earlierRow).join('');

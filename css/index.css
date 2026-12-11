@@ -271,7 +271,6 @@ ol {
     background: var(--text);
     color: var(--bg);
     border-radius: var(--radius-sm);
-    transition: top .2s;
 }
 
 .skip-link:focus {
@@ -379,6 +378,21 @@ ol {
     border-radius: 999px;
     background: var(--surface);
     transition: border-color .2s, color .2s, transform .2s var(--ease);
+}
+
+/* In the menu only when the header has no room for the button (narrow phones) */
+.nav-resume {
+    display: none;
+}
+
+@media (max-width: 400px) {
+    .header-resume {
+        display: none;
+    }
+
+    .nav .nav-resume {
+        display: block;
+    }
 }
 
 .header-resume:hover {
@@ -617,11 +631,11 @@ picture {
     width: 88%;
     height: auto;
     margin-bottom: 6%;
-    transition: transform .6s var(--ease);
+    transition: transform .3s var(--ease);
 }
 
 .hero-portrait:hover .portrait-frame img {
-    transform: translateY(-6px) rotate(-1.5deg);
+    transform: translateY(-4px);
 }
 
 /* ---------- Sections ---------- */
@@ -743,8 +757,9 @@ picture {
     font-size: .98rem;
 }
 
-.toolkit-group li + li::before {
-    content: ",\00a0";
+.toolkit-group li:not(:last-child)::after {
+    content: ",";
+    margin-right: .35em;
 }
 
 @media (max-width: 480px) {
@@ -825,7 +840,7 @@ picture {
 .impact {
     margin-top: 32px;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 1px;
     background: var(--border);
     border: 1px solid var(--border);
@@ -1139,16 +1154,19 @@ picture {
     gap: 4px 24px;
     padding: 18px 4px;
     border-bottom: 1px solid var(--border);
-    transition: background-color .2s, padding .3s var(--ease);
+    transition: background-color .2s;
 }
 
 .article:hover {
     background: var(--surface);
-    padding-left: 12px;
-    padding-right: 12px;
+}
+
+.article:hover .article-title {
+    transform: translateX(6px);
 }
 
 .article-title {
+    transition: transform .25s var(--ease);
     font-family: var(--font-serif);
     font-size: 1.25rem;
     font-weight: 500;
@@ -1272,6 +1290,10 @@ picture {
 }
 
 /* Copy email: completion feedback right where the action happened */
+.copy-label {
+    min-width: 4.6em;
+}
+
 .copy-btn {
     display: inline-flex;
     align-items: center;
@@ -1283,7 +1305,7 @@ picture {
     color: var(--text-soft);
     font: 500 .9rem/1 var(--font-sans);
     cursor: pointer;
-    transition: border-color .2s, color .2s, background-color .2s, transform .4s var(--ease);
+    transition: border-color .2s, color .2s, background-color .2s, transform .2s var(--ease);
 }
 
 .copy-btn:hover {
@@ -2282,9 +2304,12 @@ html:not(.js) .graph-caption,
     }
 
     .article:hover {
-        padding-left: 4px;
-        padding-right: 4px;
         background: transparent;
+    }
+
+    .article:hover .article-title,
+    .hero-portrait:hover .portrait-frame img {
+        transform: none;
     }
 }
 
@@ -2316,19 +2341,26 @@ html:not(.js) .menu-btn {
     font-weight: 600;
 }
 
-/* ---------- Reveal on scroll ---------- */
+/* ---------- Hero entrance ----------
+   The one entrance on the page: the hero settles in once on load, in CSS so it
+   never waits for a script. Everything below is simply there when you scroll. */
 
-.js .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity .8s var(--ease), transform .8s var(--ease);
-    transition-delay: var(--delay, 0ms);
+@keyframes hero-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
 }
 
-.js .reveal.visible {
-    opacity: 1;
-    transform: none;
+.hero-copy > *,
+.hero-portrait {
+    animation: hero-in .5s var(--ease) backwards;
 }
+
+.hero-title { animation-delay: 50ms; }
+.hero-lede { animation-delay: 100ms; }
+.hero-actions { animation-delay: 140ms; }
+.hero-portrait { animation-delay: 80ms; }
 
 /* Reduced motion: keep feedback, but as gentle fades. No slides, lifts or pulses. */
 @media (prefers-reduced-motion: reduce) {
@@ -2342,16 +2374,10 @@ html:not(.js) .menu-btn {
         animation: none !important;
     }
 
-    /* No scroll reveals: everything is simply there */
-    .js .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-
     .btn:hover,
     .btn:active,
     .icon-btn:active,
+    .header-resume:active,
     .socials a:hover,
     .socials a:active,
     .copy-btn:active,
@@ -2359,7 +2385,8 @@ html:not(.js) .menu-btn {
     .hero-portrait:hover .portrait-frame img,
     .contact-email:hover svg,
     .btn-primary:hover svg,
-    .article:hover svg {
+    .article:hover svg,
+    .article:hover .article-title {
         transform: none;
     }
 
@@ -2434,7 +2461,8 @@ html:not(.js) .menu-btn {
         visibility: hidden;
         transform: translateY(-8px) scale(.98);
         transform-origin: top right;
-        transition: opacity .25s ease, transform .4s var(--ease), visibility .25s;
+        /* Closing: quicker than opening */
+        transition: opacity .15s ease, transform .2s var(--ease), visibility .15s;
     }
 
     .nav.open {
@@ -2442,7 +2470,7 @@ html:not(.js) .menu-btn {
         visibility: visible;
         transform: none;
         /* Focusable at once when opening; the fade still runs */
-        transition: opacity .25s ease, transform .4s var(--ease), visibility 0s;
+        transition: opacity .2s ease, transform .3s var(--ease), visibility 0s;
     }
 
     .nav a {
