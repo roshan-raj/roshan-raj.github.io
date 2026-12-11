@@ -33,7 +33,7 @@ window.SKILL_GRAPH = {
 
     // Jobs, each linked to the skills used there. The graph reads left (side: 'left')
     // to right (side: 'right'), so the career runs from the first job to the current one.
-    // current: true marks the role the graph opens on.
+    // current: true marks the role held now.
     roles: {
         'Software Engineer': {
             period: '2019 – 2023',

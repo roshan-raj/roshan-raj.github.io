@@ -1076,10 +1076,15 @@ picture {
 .project-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 22px;
+    gap: 0 22px;
     margin-top: auto;
-    padding-top: 22px;
+    padding-top: 14px;
     font-size: .95rem;
+}
+
+.project-links .text-link,
+.earlier-item .text-link {
+    min-height: 44px;
 }
 
 /* Earlier work: one row each, two columns on wide screens */
@@ -1628,6 +1633,11 @@ html:not(.js) .graph-caption,
     box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
+/* Running, the button reads "Stop": the play triangle would contradict it */
+.arch-btn.is-running svg {
+    display: none;
+}
+
 .arch-btn svg {
     width: 14px;
     height: 14px;
@@ -1711,12 +1721,18 @@ html:not(.js) .graph-caption,
 
 .arch-sub {
     font-family: var(--font-mono);
-    font-size: calc(10.5px * var(--arch-scale));
+    font-size: max(11px, calc(10.5px * var(--arch-scale)));
     line-height: 1.2;
     color: var(--muted);
 }
 
-.arch-node:hover,
+/* Hover is a hint; the picked box (whose card shows below) gets the full ring */
+@media (hover: hover) and (pointer: fine) {
+    .arch-node:hover {
+        box-shadow: inset 0 0 0 1.25px var(--accent);
+    }
+}
+
 .arch-node.is-selected {
     box-shadow: inset 0 0 0 2px var(--accent);
 }
@@ -1844,7 +1860,7 @@ html:not(.js) .graph-caption,
     max-width: 440px;
     margin: 8px auto 0;
     font-family: var(--font-mono);
-    font-size: .66rem;
+    font-size: .75rem;
     line-height: 1.5;
     text-align: center;
     color: var(--muted);
@@ -1869,7 +1885,7 @@ html:not(.js) .graph-caption,
 
 .map-tick {
     font-family: var(--font-mono);
-    font-size: 8.5px;
+    font-size: 9.5px;
     fill: var(--muted);
     text-anchor: middle;
 }
@@ -2003,7 +2019,8 @@ html:not(.js) .graph-caption,
 }
 
 .travel-tabs button {
-    padding: 6px 14px;
+    min-height: 44px;
+    padding: 6px 16px;
     font: inherit;
     font-size: .9rem;
     font-weight: 500;

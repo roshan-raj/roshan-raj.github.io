@@ -19,11 +19,16 @@
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+    const syncPressed = () => themeToggle.setAttribute('aria-pressed', String(currentTheme() === 'dark'));
+
     const applyTheme = (next) => {
         root.setAttribute('data-theme', next);
         try { localStorage.setItem('theme', next); } catch (e) { /* storage unavailable */ }
         syncThemeColor();
+        syncPressed();
     };
+    syncPressed();
+    prefersDark.addEventListener('change', syncPressed);
 
     // Ease the light <-> dark change with a cross-fade instead of an abrupt brightness jump
     themeToggle.addEventListener('click', () => {

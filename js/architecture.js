@@ -150,8 +150,9 @@
             sub.textContent = n.sub;
             button.append(label, sub);
 
+            // Hover only highlights (CSS); the card changes on click or focus, so moving
+            // the pointer toward the card never swaps it out from under the reader
             const pick = () => select(n.id);
-            button.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') pick(); });
             button.addEventListener('click', pick);
             button.addEventListener('focus', pick);
 
@@ -224,8 +225,23 @@
         requestAnimationFrame(frame);
     });
 
+    // The running button becomes its own Stop button
     const setBusy = (name) => {
-        buttons.forEach((b) => b.classList.toggle('is-running', b.dataset.archRun === name));
+        buttons.forEach((b) => {
+            const on = b.dataset.archRun === name;
+            b.classList.toggle('is-running', on);
+            const label = b.querySelector('.arch-btn-label');
+            if (!label) return;
+            if (!label.dataset.idle) label.dataset.idle = label.textContent;
+            label.textContent = on ? 'Stop' : label.dataset.idle;
+        });
+    };
+
+    const stop = () => {
+        runToken++;
+        clearRunState();
+        setBusy(null);
+        caption.textContent = 'Stopped.';
     };
 
     const play = async (name) => {
@@ -284,7 +300,10 @@
         setBusy(null);
     };
 
-    buttons.forEach((b) => b.addEventListener('click', () => play(b.dataset.archRun)));
+    buttons.forEach((b) => b.addEventListener('click', () => {
+        if (b.classList.contains('is-running')) stop();
+        else play(b.dataset.archRun);
+    }));
 
     // Switching between the wide and narrow layouts cancels any run in progress
     narrow.addEventListener('change', () => {

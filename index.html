@@ -89,7 +89,7 @@
 
             <div class="header-actions">
                 <a class="header-resume" href="resume.html">Résumé</a>
-                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
                     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="4" />
@@ -395,17 +395,17 @@
                             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M8 5.5v13l11-6.5z" />
                             </svg>
-                            Send an event
+                            <span class="arch-btn-label">Send an event</span>
                         </button>
                         <button class="btn btn-ghost arch-btn" type="button" data-arch-run="failure">
-                            Simulate a failure
+                            <span class="arch-btn-label">Simulate a failure</span>
                         </button>
                         <p class="arch-caption" id="arch-caption" role="status" aria-live="polite"></p>
                     </div>
 
                     <div class="arch-diagram" id="arch-diagram"></div>
 
-                    <div class="arch-card" id="arch-card" aria-live="polite">
+                    <div class="arch-card" id="arch-card">
                         <div class="arch-card-head">
                             <h3 id="arch-card-title"></h3>
                             <p id="arch-card-sub"></p>
