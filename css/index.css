@@ -244,12 +244,6 @@ ol {
     list-style: none;
 }
 
-/* The one italic accent word on the page, in the hero headline */
-.hero-title em {
-    font-style: italic;
-    color: var(--accent);
-}
-
 ::selection {
     background: var(--accent);
     color: var(--on-accent);
@@ -370,6 +364,26 @@ ol {
     display: flex;
     align-items: center;
     gap: 8px;
+}
+
+/* The résumé, reachable from every screen */
+.header-resume {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: .94rem;
+    font-weight: 500;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    transition: border-color .2s, color .2s, transform .2s var(--ease);
+}
+
+.header-resume:hover {
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 .icon-btn {
@@ -570,7 +584,7 @@ ol {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 6px 14px 6px 10px;
+    padding: 6px 14px;
     margin-bottom: 28px;
     font-family: var(--font-mono);
     font-size: .78rem;
@@ -578,35 +592,6 @@ ol {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 999px;
-}
-
-.status-dot {
-    position: relative;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--status-live);
-}
-
-.status-dot::after {
-    content: "";
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    border: 1px solid var(--status-live);
-    animation: pulse 2.4s ease-out 3;
-}
-
-@keyframes pulse {
-    0% {
-        transform: scale(.6);
-        opacity: 1;
-    }
-
-    100% {
-        transform: scale(1.6);
-        opacity: 0;
-    }
 }
 
 .hero-title {
@@ -858,7 +843,7 @@ picture {
 .impact {
     margin-top: 32px;
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1px;
     background: var(--border);
     border: 1px solid var(--border);
@@ -1224,6 +1209,28 @@ picture {
     color: var(--text-soft);
 }
 
+/* The résumé, one step below the email: a button and the PDF beside it */
+.contact-resume,
+.resume-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+}
+
+.contact-resume {
+    margin-top: 28px;
+}
+
+.resume-links {
+    margin-top: 24px;
+}
+
+.resume-links .text-link,
+.contact-resume .text-link {
+    min-height: 44px;
+}
+
 .email-row {
     display: flex;
     flex-wrap: wrap;
@@ -1264,22 +1271,19 @@ picture {
 .socials {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 48px;
+    gap: 4px 28px;
+    margin-top: 40px;
 }
 
 .socials a {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 11px 18px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--surface);
+    min-height: 44px;
     font-size: .94rem;
     font-weight: 500;
     color: var(--text-soft);
-    transition: border-color .2s, color .2s, transform .2s var(--ease);
+    transition: color .2s, transform .2s var(--ease);
 }
 
 .socials svg {
@@ -1288,9 +1292,7 @@ picture {
 }
 
 .socials a:hover {
-    border-color: var(--accent);
     color: var(--accent);
-    transform: translateY(-2px);
 }
 
 /* Copy email: completion feedback right where the action happened */
@@ -2269,6 +2271,7 @@ html:not(.js) .graph-caption,
 
 .btn:active,
 .icon-btn:active,
+.header-resume:active,
 .socials a:active,
 .nav a:active {
     transform: scale(.96);
@@ -2423,8 +2426,8 @@ html:not(.js) .menu-btn {
     }
 }
 
-/* Below this width the seven links and the theme button no longer fit on one row
-   next to the name (they need about 942 px), so the links move into the menu */
+/* Below this width the links, the résumé and the theme button no longer fit on one
+   row next to the name, so the links move into the menu */
 @media (max-width: 960px) {
     .menu-btn {
         display: inline-grid;

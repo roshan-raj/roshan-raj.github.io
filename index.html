@@ -84,12 +84,11 @@
                 <a href="#experience">Experience</a>
                 <a href="#architecture">Architecture</a>
                 <a href="#projects">Projects</a>
-                <a href="#writing">Writing</a>
-                <a href="#life">Life</a>
                 <a href="#contact">Contact</a>
             </nav>
 
             <div class="header-actions">
+                <a class="header-resume" href="resume.html">Résumé</a>
                 <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
                     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -120,11 +119,10 @@
             <div class="container hero-grid">
                 <div class="hero-copy">
                     <p class="status reveal">
-                        <span class="status-dot" aria-hidden="true"></span>
                         Technical Engineer at Koch Inc. · Bengaluru
                     </p>
                     <h1 class="hero-title reveal">
-                        I build backend systems that <em>scale</em>: serverless, event-driven, and graph-aware.
+                        Backend systems other teams can build on without asking me first.
                     </h1>
                     <p class="hero-lede reveal">
                         Software engineer and technical lead with 7 years in serverless architecture, event-driven
@@ -161,7 +159,7 @@
             <div class="container split">
                 <header class="section-head reveal">
                     <span class="eyebrow">About</span>
-                    <h2>Backend systems other teams can build on without asking me first.</h2>
+                    <h2>I turn tangled relational data into graphs, and vague goals into plans a team can build.</h2>
                     <dl class="glance">
                         <div>
                             <dt>Based in</dt>
@@ -172,23 +170,17 @@
                             <dd>Technical Engineer, Koch Inc.</dd>
                         </div>
                         <div>
-                            <dt>Experience</dt>
-                            <dd>7 years · since 2019</dd>
-                        </div>
-                        <div>
-                            <dt>Focus</dt>
-                            <dd>Serverless · Event-driven · Graphs</dd>
+                            <dt>Building since</dt>
+                            <dd>2019</dd>
                         </div>
                     </dl>
                 </header>
 
                 <div class="section-body">
                     <div class="prose reveal">
-                        <p>I’m a backend engineer in Bengaluru. For seven years I’ve built serverless, event-driven systems on
-                            AWS, mostly in TypeScript, and lately a lot of graph data in Neo4j.</p>
-                        <p>A lot of my work sits where messy data meets clean architecture. I bring complex relational
-                            data into graph databases like Neo4j, design high-throughput pipelines, and modernise
-                            infrastructure with AWS CDK.</p>
+                        <p>Most of my work is bringing complex relational data into graph databases like Neo4j,
+                            designing high-throughput pipelines on AWS, and modernising infrastructure with AWS CDK,
+                            mostly in TypeScript.</p>
                         <p>I also act as the bridge between product and engineering. I turn ambiguous business goals
                             into clear technical requirements, phased roadmaps and architecture written down clearly enough
                             that the team can build it without me in the room.</p>
@@ -235,7 +227,7 @@
                             <h3>Architecture</h3>
                             <ul>
                                 <li>Serverless</li>
-                                <li>Event-driven (EDA)</li>
+                                <li>Event-driven</li>
                                 <li>REST APIs · Microservices</li>
                                 <li>Graph data modelling</li>
                             </ul>
@@ -304,15 +296,21 @@
             <div class="container split">
                 <header class="section-head reveal">
                     <span class="eyebrow">Experience</span>
-                    <h2>Where I’ve been building.</h2>
-                    <p class="head-note">Seven years of backend and cloud work, from REST APIs to enterprise event
-                        buses.</p>
+                    <h2>From REST APIs to an event bus that never drops an event.</h2>
                     <dl class="impact">
+                        <div>
+                            <dt>50+</dt>
+                            <dd>integrations on the EventBridge and SQS bus I designed</dd>
+                        </div>
                         <div>
                             <dt>Zero</dt>
                             <dd>downtime across our services' upgrade to Node.js 24</dd>
                         </div>
                     </dl>
+                    <p class="resume-links">
+                        <a class="text-link" href="resume.html">Read the full résumé</a>
+                        <a class="text-link" href="resume.pdf" download>Download PDF (220 KB)</a>
+                    </p>
                 </header>
 
                 <div class="section-body">
@@ -533,8 +531,7 @@
             <div class="container split">
                 <header class="section-head reveal">
                     <span class="eyebrow">Writing</span>
-                    <h2>Notes from building real systems.</h2>
-                    <p class="head-note">Write-ups of things I’ve built, and what broke along the way.</p>
+                    <h2>Write-ups of things I’ve built, and what broke.</h2>
                     <a class="text-link head-link" href="https://dev.to/roshanraj" target="_blank" rel="noopener">
                         Read my articles on DEV
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -678,6 +675,11 @@
                     <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
                 </div>
 
+                <p class="contact-resume reveal">
+                    <a class="btn btn-ghost" href="resume.html">Read my résumé</a>
+                    <a class="text-link" href="resume.pdf" download>Download PDF (220 KB)</a>
+                </p>
+
                 <ul class="socials reveal">
                     <li>
                         <a href="https://github.com/roshan-raj" target="_blank" rel="noopener">
@@ -713,16 +715,6 @@
                                     d="M7.826 10.083a.784.784 0 0 0-.468-.175h-.701v4.198h.701a.786.786 0 0 0 .468-.175c.155-.117.233-.292.233-.525v-2.798c.001-.233-.078-.408-.233-.525zM19.236 3H4.764C3.791 3 3.002 3.787 3.002 4.76v14.48c0 .973.789 1.76 1.762 1.76h14.472c.973 0 1.762-.787 1.762-1.76V4.76C21 3.787 20.209 3 19.236 3zM9.195 13.414c0 .755-.466 1.901-1.942 1.901H5.687V8.685h1.566c1.476 0 1.942 1.146 1.942 1.901v2.828zm5.753 1.901h-1.545V11.71H11.1v3.605H9.556V8.685h4.392v3.933zm2.465-3.933v.608h-1.154v3.325h-1.544V11.99h-1.154v-.608h3.852z" />
                             </svg>
                             DEV
-                        </a>
-                    </li>
-                    <li>
-                        <a href="resume.html" target="_blank" rel="noopener">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                                <path d="M14 3v5h5M9 13h6M9 17h4" />
-                            </svg>
-                            Resume
                         </a>
                     </li>
                 </ul>

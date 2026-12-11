@@ -22,7 +22,7 @@ window.PROJECTS = [
         "featured": true,
         "problem": "Changing how a language model sounds usually means rewriting the prompt or retraining it. LatentFader does it with three faders, for concise, funny and technical, that push the model's internal state along a direction found from paired prompts, and a map that shows where each mix lands.",
         "learned": "A style is a direction you can find with plain averages: the gap between two sets of internal states at one layer was enough to steer the model, until about three-quarters of the way up, where answers fall apart.",
-        "diagram": ["Paired prompts", "Mean difference", "h + α·v", "Steered answer"],
+        "diagram": ["Paired prompts", "Style direction", "Nudge hidden state", "Steered answer"],
         "image": "assets/latentfader-screenshot.webp",
         "imageSrcset": "assets/latentfader-screenshot-800.webp 800w, assets/latentfader-screenshot.webp 1600w",
         "stack": ["Python", "Qwen2.5-3B", "RunPod", "React", "SST"],
