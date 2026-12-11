@@ -75,38 +75,5 @@ window.PROJECTS = [
             "Predictive Modelling"
         ],
         "githubUrl": "https://github.com/roshan-raj/social-media-tourism"
-    },
-    {
-        "title": "Blockchain Visualization",
-        "year": 2018,
-        "problem": "Proof-of-work is hard to picture from text alone. This computer-graphics project animates how a block is mined and added to the chain.",
-        "technologies": [
-            "C++",
-            "Computer Graphics",
-            "Blockchain"
-        ],
-        "githubUrl": "https://github.com/roshan-raj/Computer-Graphic-Project-on-working-of-Blockchain"
-    },
-    {
-        "title": "NodeJS Blockchain",
-        "year": 2018,
-        "problem": "A small blockchain with proof-of-work, written to understand the fundamentals by building them.",
-        "technologies": [
-            "JavaScript",
-            "Node.js",
-            "Blockchain"
-        ],
-        "githubUrl": "https://github.com/roshan-raj/NodeJS-BlockChain"
-    },
-    {
-        "title": "Shop Management System",
-        "year": 2018,
-        "problem": "Lets shopkeepers list products and customers buy them, with home delivery or in-store pickup.",
-        "technologies": [
-            "Full Stack",
-            "SQL",
-            "E-commerce"
-        ],
-        "githubUrl": "https://github.com/roshan-raj/Shop-Management-System"
     }
 ];

@@ -1,4 +1,4 @@
-// Data for the "How it all connects" graph in the About section.
+// Data for the "How it all connects" graph in the Experience section.
 //
 // Projects are NOT listed here: they come from data/projects.js. Any entry in a
 // project's "technologies" that matches a skill name below becomes a link, so a
@@ -14,13 +14,12 @@
 window.SKILL_GRAPH = {
     // Every skill that can appear as a dot. Names must match projects.js exactly.
     // Skills with only one link are left out: EC2, C++, pandas, Next.js.
-    // SQL stays: it is the only link of Shop Management System.
     skills: [
         'TypeScript', 'Node.js', 'JavaScript', 'Python', 'SQL',
         'Lambda', 'EventBridge', 'SQS', 'DynamoDB', 'S3', 'Athena', 'Cognito',
         'AWS CDK', 'SST',
         'Neo4j', 'MongoDB',
-        'Effect-TS', 'MCP', 'Blockchain'
+        'Effect-TS', 'MCP'
     ],
 
     // Ways of building, each linked to the roles and projects where they were applied

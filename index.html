@@ -158,7 +158,6 @@
         <section class="section" id="about">
             <div class="container split">
                 <header class="section-head reveal">
-                    <span class="eyebrow">About</span>
                     <h2>I turn tangled relational data into graphs, and vague goals into plans a team can build.</h2>
                     <dl class="glance">
                         <div>
@@ -199,10 +198,16 @@
                         <div class="toolkit-group">
                             <h3>AWS</h3>
                             <ul>
-                                <li>Lambda · EventBridge</li>
-                                <li>SQS · S3 · DynamoDB</li>
-                                <li>Athena · EC2 · CloudFront</li>
-                                <li>VPC · IAM</li>
+                                <li>Lambda</li>
+                                <li>EventBridge</li>
+                                <li>SQS</li>
+                                <li>S3</li>
+                                <li>DynamoDB</li>
+                                <li>Athena</li>
+                                <li>EC2</li>
+                                <li>CloudFront</li>
+                                <li>VPC</li>
+                                <li>IAM</li>
                             </ul>
                         </div>
                         <div class="toolkit-group">
@@ -219,7 +224,8 @@
                             <ul>
                                 <li>Neo4j</li>
                                 <li>MongoDB</li>
-                                <li>OracleDB · MySQL</li>
+                                <li>OracleDB</li>
+                                <li>MySQL</li>
                                 <li>DynamoDB</li>
                             </ul>
                         </div>
@@ -228,7 +234,8 @@
                             <ul>
                                 <li>Serverless</li>
                                 <li>Event-driven</li>
-                                <li>REST APIs · Microservices</li>
+                                <li>REST APIs</li>
+                                <li>Microservices</li>
                                 <li>Graph data modelling</li>
                             </ul>
                         </div>
@@ -244,58 +251,12 @@
                 </div>
             </div>
 
-            <div class="container">
-                <div class="skills-graph reveal">
-                    <div class="skills-graph-head">
-                        <h3 class="mini-title">How it all connects</h3>
-                        <ul class="graph-legend" aria-hidden="true">
-                            <li><svg class="key" viewBox="0 0 30 30"><circle class="key-role" cx="15" cy="15" r="13" /></svg>Role</li>
-                            <li><svg class="key" viewBox="0 0 30 30"><circle class="key-concept" cx="15" cy="15" r="9.5" /></svg>Concept</li>
-                            <li><svg class="key" viewBox="0 0 30 30"><rect class="key-project" x="4" y="4" width="22" height="22" rx="5" /></svg>Project</li>
-                            <li><svg class="key" viewBox="0 0 30 30"><circle class="key-skill" cx="15" cy="15" r="5" /></svg>Skill</li>
-                        </ul>
-                        <button class="text-btn" id="skills-graph-reset" type="button" hidden>Reset layout</button>
-                    </div>
-                    <div class="graph-canvas" id="skills-graph"></div>
-                    <p class="graph-caption" id="skills-graph-caption" role="status" aria-live="polite">Pick a dot to see what it connects to.</p>
-                    <!-- The graph as text: read by screen readers, and shown instead of the graph
-                         without JavaScript. Keep in step with data/graph.js and data/projects.js. -->
-                    <ul class="graph-list" id="skills-graph-list">
-                        <li>Software Engineer, 2019 – 2023. Skills: Node.js, JavaScript, MongoDB, Lambda, S3, Athena,
-                            Python.
-                            <ul>
-                                <li>Serverless, also applied in SquadFit and LatentFader.</li>
-                            </ul>
-                        </li>
-                        <li>Technical Engineer, 2023 – now. Skills: TypeScript, Node.js, AWS CDK, SST, EventBridge, SQS,
-                            Lambda, Neo4j, SQL, Effect-TS.
-                            <ul>
-                                <li>Serverless, also applied in SquadFit and LatentFader.</li>
-                                <li>Event-driven, also applied in SquadFit.</li>
-                                <li>Graph modelling.</li>
-                                <li>Infrastructure as code, also applied in SquadFit and LatentFader.</li>
-                            </ul>
-                        </li>
-                        <li>Projects
-                            <ul>
-                                <li>LatentFader: Python, TypeScript, Lambda, DynamoDB, S3, SST.</li>
-                                <li>SquadFit: TypeScript, AWS CDK, Lambda, DynamoDB, Cognito, MCP.</li>
-                                <li>Social Media Tourism: Python.</li>
-                                <li>Blockchain Visualization: Blockchain.</li>
-                                <li>NodeJS Blockchain: JavaScript, Node.js, Blockchain.</li>
-                                <li>Shop Management System: SQL.</li>
-                            </ul>
-                        </li>
-                    </ul>
-                </div>
-            </div>
         </section>
 
         <!-- Experience -->
         <section class="section section-alt" id="experience">
             <div class="container split">
                 <header class="section-head reveal">
-                    <span class="eyebrow">Experience</span>
                     <h2>From REST APIs to an event bus that never drops an event.</h2>
                     <dl class="impact">
                         <div>
@@ -370,13 +331,54 @@
                     </div>
                 </div>
             </div>
+            <div class="container">
+                <div class="skills-graph reveal">
+                    <div class="skills-graph-head">
+                        <h3 class="mini-title">How it all connects</h3>
+                        <ul class="graph-legend" aria-hidden="true">
+                            <li><svg class="key" viewBox="0 0 30 30"><circle class="key-role" cx="15" cy="15" r="13" /></svg>Role</li>
+                            <li><svg class="key" viewBox="0 0 30 30"><circle class="key-concept" cx="15" cy="15" r="9.5" /></svg>Concept</li>
+                            <li><svg class="key" viewBox="0 0 30 30"><rect class="key-project" x="4" y="4" width="22" height="22" rx="5" /></svg>Project</li>
+                            <li><svg class="key" viewBox="0 0 30 30"><circle class="key-skill" cx="15" cy="15" r="5" /></svg>Skill</li>
+                        </ul>
+                        <button class="text-btn" id="skills-graph-reset" type="button" hidden>Reset layout</button>
+                    </div>
+                    <div class="graph-canvas" id="skills-graph"></div>
+                    <p class="graph-caption" id="skills-graph-caption" role="status" aria-live="polite">Pick a dot to see what it connects to.</p>
+                    <!-- The graph as text: read by screen readers, and shown instead of the graph
+                         without JavaScript. Keep in step with data/graph.js and data/projects.js. -->
+                    <ul class="graph-list" id="skills-graph-list">
+                        <li>Software Engineer, 2019 – 2023. Skills: Node.js, JavaScript, MongoDB, Lambda, S3, Athena,
+                            Python.
+                            <ul>
+                                <li>Serverless, also applied in SquadFit and LatentFader.</li>
+                            </ul>
+                        </li>
+                        <li>Technical Engineer, 2023 – now. Skills: TypeScript, Node.js, AWS CDK, SST, EventBridge, SQS,
+                            Lambda, Neo4j, SQL, Effect-TS.
+                            <ul>
+                                <li>Serverless, also applied in SquadFit and LatentFader.</li>
+                                <li>Event-driven, also applied in SquadFit.</li>
+                                <li>Graph modelling.</li>
+                                <li>Infrastructure as code, also applied in SquadFit and LatentFader.</li>
+                            </ul>
+                        </li>
+                        <li>Projects
+                            <ul>
+                                <li>LatentFader: Python, TypeScript, Lambda, DynamoDB, S3, SST.</li>
+                                <li>SquadFit: TypeScript, AWS CDK, Lambda, DynamoDB, Cognito, MCP.</li>
+                                <li>Social Media Tourism: Python.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </section>
 
         <!-- Architecture -->
         <section class="section" id="architecture">
             <div class="container">
                 <header class="section-head section-head-wide reveal">
-                    <span class="eyebrow">Architecture</span>
                     <h2>One event, start to finish.</h2>
                     <p class="head-note arch-note">The event-driven pattern I reach for most. Pick a box to see what
                         it does and why it’s there, or send an event through.</p>
@@ -429,7 +431,6 @@
         <section class="section section-alt" id="projects">
             <div class="container">
                 <header class="section-head section-head-wide reveal">
-                    <span class="eyebrow">Projects</span>
                     <h2>Selected side projects.</h2>
                     <a class="text-link" href="https://github.com/roshan-raj" target="_blank" rel="noopener">
                         All repositories on GitHub
@@ -495,26 +496,6 @@
                                     social-network users are likely to buy a ticket, so ads go only to them.</p>
                                 <a class="text-link" href="https://github.com/roshan-raj/social-media-tourism">Code ↗</a>
                             </li>
-                            <li class="earlier-item">
-                                <p class="earlier-head"><span class="earlier-name">Blockchain Visualization</span></p>
-                                <p class="earlier-desc">Proof-of-work is hard to picture from text alone. This
-                                    computer-graphics project animates how a block is mined and added to the chain.</p>
-                                <a class="text-link"
-                                    href="https://github.com/roshan-raj/Computer-Graphic-Project-on-working-of-Blockchain">Code
-                                    ↗</a>
-                            </li>
-                            <li class="earlier-item">
-                                <p class="earlier-head"><span class="earlier-name">NodeJS Blockchain</span></p>
-                                <p class="earlier-desc">A small blockchain with proof-of-work, written to understand the
-                                    fundamentals by building them.</p>
-                                <a class="text-link" href="https://github.com/roshan-raj/NodeJS-BlockChain">Code ↗</a>
-                            </li>
-                            <li class="earlier-item">
-                                <p class="earlier-head"><span class="earlier-name">Shop Management System</span></p>
-                                <p class="earlier-desc">Lets shopkeepers list products and customers buy them, with home
-                                    delivery or in-store pickup.</p>
-                                <a class="text-link" href="https://github.com/roshan-raj/Shop-Management-System">Code ↗</a>
-                            </li>
                         </ul>
                     </div>
                 </noscript>
@@ -530,7 +511,6 @@
         <section class="section" id="writing">
             <div class="container split">
                 <header class="section-head reveal">
-                    <span class="eyebrow">Writing</span>
                     <h2>Write-ups of things I’ve built, and what broke.</h2>
                     <a class="text-link head-link" href="https://dev.to/roshanraj" target="_blank" rel="noopener">
                         Read my articles on DEV
@@ -598,7 +578,6 @@
         <section class="section section-alt" id="life">
             <div class="container">
                 <header class="section-head section-head-wide reveal">
-                    <span class="eyebrow">Off the clock</span>
                     <h2>Mountains, ruins, rain-forest and the sea.</h2>
                     <p class="head-note life-note">Where I go when I’m not building systems.</p>
                 </header>
@@ -646,7 +625,6 @@
         <!-- Contact -->
         <section class="section contact" id="contact">
             <div class="container">
-                <span class="eyebrow reveal">Contact</span>
                 <h2 class="contact-title reveal">Get in touch.</h2>
                 <p class="contact-lede reveal">Good reasons to write: backend or AWS architecture roles, side-project
                     ideas, or a question about something I wrote. I usually reply within

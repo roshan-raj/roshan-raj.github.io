@@ -520,17 +520,6 @@ ol {
 
 /* ---------- Shared bits ---------- */
 
-.eyebrow {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: .78rem;
-    font-weight: 500;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 16px;
-}
-
 .mini-title {
     font-family: var(--font-mono);
     font-size: .78rem;
@@ -673,7 +662,7 @@ picture {
     font-size: clamp(1.9rem, 3.4vw, 2.6rem);
 }
 
-/* Writing: a wider head column, so "Notes from building / real systems." breaks in two */
+/* Writing: a wider head column for its longer heading */
 @media (min-width: 821px) {
     #writing .split {
         grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.75fr);
@@ -729,30 +718,29 @@ picture {
     margin-bottom: 48px;
 }
 
-.section-head-wide .eyebrow {
-    grid-column: 1 / -1;
-    margin-bottom: 0;
-}
-
 .section-body > * + * {
     margin-top: 40px;
 }
 
 /* ---------- Toolkit ---------- */
 
+/* One line per group: a label, then the tools in a run of text */
 .toolkit {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
+    border-top: 1px solid var(--border);
 }
 
 .toolkit-group {
-    padding: 22px 22px 24px;
-    background: var(--surface);
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.toolkit-group ul {
+    display: flex;
+    flex-wrap: wrap;
 }
 
 .toolkit-group h3 {
@@ -762,13 +750,22 @@ picture {
     letter-spacing: .08em;
     text-transform: uppercase;
     color: var(--accent);
-    margin-bottom: 12px;
+    margin: 0;
 }
 
 .toolkit-group li {
-    padding: 3px 0;
     color: var(--text-soft);
     font-size: .98rem;
+}
+
+.toolkit-group li + li::before {
+    content: ",\00a0";
+}
+
+@media (max-width: 480px) {
+    .toolkit-group {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 /* ---------- Timeline ---------- */
@@ -908,13 +905,6 @@ picture {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     overflow: hidden;
-    transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
-}
-
-.project:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--border-strong);
 }
 
 /* The featured project: text left, screenshot and flow right; stacked below 768 px */
@@ -927,10 +917,6 @@ picture {
     .project-feature {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     }
-}
-
-.project-feature:hover {
-    transform: none;
 }
 
 .project-feature + .project-feature {
@@ -2304,7 +2290,6 @@ html:not(.js) .graph-caption,
 /* Touch screens have no hover: don't leave cards "stuck" lifted after a tap */
 @media (hover: none) {
 
-    .project:hover,
     .btn-primary:hover,
     .socials a:hover {
         transform: none;
@@ -2386,7 +2371,6 @@ html:not(.js) .menu-btn {
     .socials a:active,
     .copy-btn:active,
     .nav a:active,
-    .project:hover,
     .hero-portrait:hover .portrait-frame img,
     .contact-email:hover svg,
     .btn-primary:hover svg,
