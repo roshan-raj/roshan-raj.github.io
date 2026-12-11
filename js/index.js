@@ -140,10 +140,9 @@
     const link = (url, text, label) => `<a class="text-link" href="${escapeHtml(url)}" target="_blank" rel="noopener"
         aria-label="${escapeHtml(label)}">${text} ${ARROW}</a>`;
 
-    // The screenshot, or a placeholder while 'image' is still empty
+    // The screenshot, or nothing while 'image' is still empty
     const screenshot = (p) => {
-        if (!('image' in p)) return '';
-        if (!p.image) return '<div class="project-shot project-shot-empty"><span class="todo">Screenshot to come</span></div>';
+        if (!p.image) return '';
         const srcset = p.imageSrcset ? ` srcset="${escapeHtml(p.imageSrcset)}" sizes="(min-width: 768px) 46vw, 92vw"` : '';
         return `<img class="project-shot" src="${escapeHtml(p.image)}"${srcset} alt="Screenshot of ${escapeHtml(p.title)}"
             width="1600" height="1000" loading="lazy" decoding="async">`;
@@ -182,7 +181,7 @@
         <li class="earlier-item">
             <p class="earlier-head">
                 <span class="earlier-name">${escapeHtml(p.title)}</span>
-                <span class="earlier-year">${p.year ? escapeHtml(p.year) : '<span class="todo">year</span>'}</span>
+                ${p.year ? `<span class="earlier-year">${escapeHtml(p.year)}</span>` : ''}
             </p>
             <p class="earlier-desc">${escapeHtml(p.problem || '')}</p>
             ${link(p.githubUrl, 'Code', `Code for ${p.title}`)}
@@ -283,14 +282,27 @@
                 label.textContent = 'Copied';
                 copyStatus.textContent = 'Email address copied to clipboard';
             } catch (e) {
-                label.textContent = 'Couldn’t copy';
-                copyStatus.textContent = 'Could not copy automatically';
+                // Select the address on the page so one shortcut finishes the job
+                const email = document.querySelector('.contact-email');
+                const textNode = email && [...email.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+                if (textNode) {
+                    const range = document.createRange();
+                    const start = textNode.textContent.indexOf(copyBtn.dataset.email);
+                    range.setStart(textNode, Math.max(0, start));
+                    range.setEnd(textNode, start >= 0 ? start + copyBtn.dataset.email.length : textNode.length);
+                    const sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(range);
+                }
+                const keys = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘C' : 'Ctrl+C';
+                label.textContent = `Press ${keys}`;
+                copyStatus.textContent = `Could not copy automatically. The address is selected: press ${keys} to copy it.`;
             }
             copyTimer = setTimeout(() => {
                 copyBtn.classList.remove('copied');
                 label.textContent = 'Copy';
                 copyStatus.textContent = '';
-            }, 2000);
+            }, copyBtn.classList.contains('copied') ? 2000 : 6000);
         });
     }
 

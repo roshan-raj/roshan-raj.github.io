@@ -1,37 +1,34 @@
 /* "Off the clock": a travel map with postcards.
-   Content lives in data/life.js. Empty fields render as dashed placeholders. */
+   Content lives in data/life.js. An empty field is simply left out; a place with no
+   postcard, memory or photos stays off the map and the tabs until it has some. */
 (() => {
     'use strict';
 
-    const data = window.LIFE;
+    const source = window.LIFE;
     const mapHost = document.getElementById('travel-map');
     const tabs = document.getElementById('travel-tabs');
     const card = document.getElementById('postcard');
-    if (!data || !mapHost || !card) return;
+    if (!source || !mapHost || !card) return;
+
+    const hasPhotos = (p) => (p.photos || []).some((ph) => ph && ph.src);
+    const ready = (p) => Boolean(p.postcard || p.memory || hasPhotos(p));
+    const skipped = (source.places || []).filter((p) => !ready(p));
+    if (skipped.length) console.warn(`life.js: not shown yet, no content in data/life.js: ${skipped.map((p) => p.name).join(', ')}`);
+    const data = { ...source, places: (source.places || []).filter(ready) };
+    if (!data.places.length) return;
 
     const esc = (str) => String(str ?? '').replace(/[&<>"']/g, (c) => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     })[c]);
 
-    const missing = (label) => `<span class="todo">${esc(label)}</span>`;
-    const text = (value, label) => (value ? esc(value) : missing(label));
-
     // Each JPEG has 480 and 960 px WebP copies next to it (name-480.webp, name-960.webp).
     // The frames are at most about 360 px wide, so these cover 1x to 3x screens.
     const webp = (src, w) => src.replace(/\.jpe?g$/i, `-${w}.webp`);
-    const photo = (p, label) => p && p.src
-        ? `<picture>
+    const photo = (p) => `<picture>
                <source type="image/webp" sizes="(max-width: 480px) 46vw, 360px"
                    srcset="${esc(webp(p.src, 480))} 480w, ${esc(webp(p.src, 960))} 960w">
                <img src="${esc(p.src)}" alt="${esc(p.alt || '')}" width="400" height="500" loading="lazy" decoding="async"${p.focus ? ` style="object-position: ${esc(p.focus)}"` : ''}>
-           </picture>`
-        : `<span class="photo-empty" role="img" aria-label="Photo to come">
-               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                   <rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/>
-                   <path d="M21 16l-5-5-8 8"/></svg>
-               ${esc(label)}
-           </span>`;
+           </picture>`;
 
     /* ---------- Map ---------- */
 
@@ -176,20 +173,19 @@
     });
 
     const renderCard = (p) => {
-        const photos = (p.photos || []).slice(0, 3);
-        while (photos.length < 2) photos.push(null);
+        const photos = (p.photos || []).filter((ph) => ph && ph.src).slice(0, 3);
         card.innerHTML = `
-            <div class="postcard-photos postcard-photos-${photos.length}">
-                ${photos.map((ph, i) => `<figure>${photo(ph, i === 0 ? 'Photo' : 'Another photo')}</figure>`).join('')}
-            </div>
+            ${photos.length ? `<div class="postcard-photos postcard-photos-${photos.length}">
+                ${photos.map((ph) => `<figure>${photo(ph)}</figure>`).join('')}
+            </div>` : ''}
             <div class="postcard-body">
                 <p class="postcard-meta">
                     <span>${esc(p.region)}</span>
-                    <span>${text(p.month, 'Add month')}</span>
+                    ${p.month ? `<span>${esc(p.month)}</span>` : ''}
                 </p>
                 <h3 class="postcard-title">${esc(p.name)}</h3>
-                <p class="postcard-line">${text(p.postcard, 'Add a postcard line')}</p>
-                <p class="postcard-memory">${text(p.memory, 'Add one line on what stood out')}</p>
+                ${p.postcard ? `<p class="postcard-line">${esc(p.postcard)}</p>` : ''}
+                ${p.memory ? `<p class="postcard-memory">${esc(p.memory)}</p>` : ''}
             </div>`;
     };
 
