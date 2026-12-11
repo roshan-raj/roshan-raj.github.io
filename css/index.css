@@ -229,6 +229,13 @@ p {
     margin: 0;
 }
 
+/* Keep a single word from ending up alone on a paragraph's last line */
+p,
+li,
+dd {
+    text-wrap: pretty;
+}
+
 ul,
 ol,
 dl,
@@ -974,7 +981,7 @@ picture {
     align-items: center;
     gap: 6px;
     font-family: var(--font-mono);
-    font-size: .72rem;
+    font-size: .75rem;
     color: var(--text);
 }
 
@@ -1707,7 +1714,7 @@ html:not(.js) .graph-caption,
 
 .arch-label {
     font-family: var(--font-sans);
-    font-size: calc(14px * var(--arch-scale));
+    font-size: max(12px, calc(14px * var(--arch-scale)));
     font-weight: 600;
     line-height: 1.2;
 }

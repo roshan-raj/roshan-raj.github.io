@@ -5,7 +5,7 @@
 // featured: true gives a project the full-width card at the top. Those also use:
 //   learned       one line on what you took away from it
 //   diagram       a short list of steps, drawn as a one-row flow under the screenshot
-//   image         path to a screenshot (about 1600 px wide); '' shows a placeholder
+//   image         path to a screenshot (about 1600 px wide); '' shows no picture
 //   imageSrcset   optional srcset for the screenshot, e.g. an 800 px copy for 1x screens
 //   stack         the one-line tech list on the card, at most 5 items
 //                 (without it, the first 5 technologies are shown)
