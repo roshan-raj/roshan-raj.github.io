@@ -108,6 +108,28 @@
   .toolbar a:hover { opacity: 1; }
   .toolbar a.btn { background: #fff; color: var(--navy); font-weight: 600; opacity: 1; }
 
+  /* On screen the A4 sizes read too small (8.6pt is about 11px), so the page grows
+     to a reading size. Print and scripts/build-resume-pdf.sh use the A4 sizes above. */
+  @media screen {
+    body { font-size: 15px; line-height: 1.6; }
+    .page { min-height: 0; padding: clamp(20px, 5vw, 48px) clamp(18px, 5vw, 56px); }
+    header h1 { font-size: 28px; }
+    .contact { font-size: 14px; line-height: 1.8; }
+    h2 { font-size: 16px; }
+    section { margin-top: 22px; }
+    .entry { margin-bottom: 16px; }
+    .entry h3 { font-size: 16px; }
+    .entry-meta, .entry-sub { font-size: 14px; }
+    .entry-meta { flex-wrap: wrap; }
+    ul { padding-left: 18px; }
+    li { margin-bottom: 6px; }
+    .toolbar a, .toolbar button { min-height: 40px; display: inline-flex; align-items: center; }
+  }
+  @media screen and (max-width: 600px) {
+    .page { margin: 0; box-shadow: none; }
+    .contact span + span::before { margin: 0 6px; }
+  }
+
   @media print {
     body { background: #fff; }
     .toolbar { display: none; }

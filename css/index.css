@@ -548,20 +548,6 @@ ol {
     overflow: hidden;
 }
 
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: -20% -10% auto auto;
-    width: 60vw;
-    height: 60vw;
-    max-width: 760px;
-    max-height: 760px;
-    background: radial-gradient(closest-side, var(--accent-soft), transparent 70%);
-    opacity: .9;
-    pointer-events: none;
-    z-index: -1;
-}
-
 .hero-grid {
     display: grid;
     grid-template-columns: 1.35fr 1fr;
@@ -614,8 +600,7 @@ ol {
     position: relative;
     aspect-ratio: 1 / 1.08;
     border-radius: 200px 200px var(--radius) var(--radius);
-    background:
-        radial-gradient(circle at 50% 40%, var(--surface) 0%, var(--sand) 70%);
+    background: var(--sand);
     border: 1px solid var(--border);
     box-shadow: var(--shadow-lg);
     overflow: hidden;
@@ -2481,10 +2466,10 @@ html:not(.js) .menu-btn {
         grid-template-columns: 1fr;
     }
 
+    /* The words and both buttons come first on a phone; the avatar follows, smaller */
     .hero-portrait {
-        grid-row: 1;
         justify-self: start;
-        max-width: 200px;
+        max-width: 160px;
     }
 
     .section-head-wide {
@@ -2512,6 +2497,15 @@ html:not(.js) .menu-btn {
     .arch-card {
         min-height: 23em;
         align-content: start;
+    }
+}
+
+/* On a phone the project flow wraps onto a second row instead of hiding off the edge */
+@media (max-width: 599px) {
+    .flow {
+        flex-wrap: wrap;
+        row-gap: 8px;
+        overflow-x: visible;
     }
 }
 
