@@ -302,6 +302,13 @@
         linkEls.forEach(({ line, l }) => line.classList.toggle('is-on', Boolean(focus) && (l.source === focus || l.target === focus)));
     };
 
+    // Arrow keys walk the dots in the graph's own order (roles, concepts, projects, skills)
+    const STEP = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, Home: 'first', End: 'last' };
+    const rove = (id, focus = false) => {
+        nodeEls.forEach((g, key) => g.setAttribute('tabindex', key === id ? '0' : '-1'));
+        if (focus && nodeEls.get(id)) nodeEls.get(id).focus();
+    };
+
     const select = (id) => {
         selectedId = id;
         const n = graph.index.get(id);
@@ -389,7 +396,7 @@
         svg = el('svg', {
             class: 'graph-svg',
             role: 'group',
-            'aria-label': 'Graph of roles, concepts, projects and skills. Tab to a dot and press Enter to see what it connects to.'
+            'aria-label': 'Graph of roles, concepts, projects and skills. Use the arrow keys to move between dots and Enter to see what one connects to.'
         });
         svg.classList.toggle('is-static', width < NARROW);
         const linkLayer = el('g', { class: 'graph-links', 'aria-hidden': 'true' });
@@ -401,7 +408,8 @@
             const g = el('g', {
                 class: `graph-node graph-${n.type}`,
                 role: 'button',
-                tabindex: 0,
+                // One tab stop for the whole graph; the arrow keys move between dots
+                tabindex: -1,
                 'aria-pressed': 'false',
                 'aria-label': `${n.label}, ${n.type}, ${n.neighbours.size} ${n.neighbours.size === 1 ? 'connection' : 'connections'}`
             });
@@ -423,7 +431,7 @@
                 hoverId = null;
                 paint();
             });
-            g.addEventListener('focus', () => { hoverId = n.id; paint(); });
+            g.addEventListener('focus', () => { hoverId = n.id; rove(n.id); paint(); });
             g.addEventListener('blur', () => { if (hoverId === n.id) { hoverId = null; paint(); } });
             g.addEventListener('click', (ev) => {
                 ev.stopPropagation();
@@ -436,6 +444,14 @@
                     select(n.id);
                 } else if (ev.key === 'Escape') {
                     select(null);
+                } else if (ev.key in STEP) {
+                    ev.preventDefault();
+                    const order = graph.nodes;
+                    const at = order.indexOf(n);
+                    const to = STEP[ev.key] === 'first' ? 0
+                        : STEP[ev.key] === 'last' ? order.length - 1
+                        : (at + STEP[ev.key] + order.length) % order.length;
+                    rove(order[to].id, true);
                 }
             });
             attachDrag(g, n);
@@ -448,10 +464,10 @@
         place();
         resetBtn.hidden = true;
 
-        // Open on the current role, so the first view already tells a story
+        // Open with nothing picked, so every dot reads at full strength
         const keep = selectedId && graph.index.get(selectedId) ? selectedId : null;
-        const current = graph.nodes.find((n) => n.current);
-        select(keep || (current ? current.id : null));
+        select(keep);
+        rove(keep || (graph.nodes[0] && graph.nodes[0].id));
     };
 
     // A click on empty space clears the selection

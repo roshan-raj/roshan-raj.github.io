@@ -5,7 +5,7 @@
 // featured: true gives a project the full-width card at the top. Those also use:
 //   learned       one line on what you took away from it
 //   diagram       a short list of steps, drawn as a one-row flow under the screenshot
-//   image         path to a screenshot (about 1600 px wide); '' shows a placeholder
+//   image         path to a screenshot (about 1600 px wide); '' shows no picture
 //   imageSrcset   optional srcset for the screenshot, e.g. an 800 px copy for 1x screens
 //   stack         the one-line tech list on the card, at most 5 items
 //                 (without it, the first 5 technologies are shown)
@@ -22,7 +22,7 @@ window.PROJECTS = [
         "featured": true,
         "problem": "Changing how a language model sounds usually means rewriting the prompt or retraining it. LatentFader does it with three faders, for concise, funny and technical, that push the model's internal state along a direction found from paired prompts, and a map that shows where each mix lands.",
         "learned": "A style is a direction you can find with plain averages: the gap between two sets of internal states at one layer was enough to steer the model, until about three-quarters of the way up, where answers fall apart.",
-        "diagram": ["Paired prompts", "Mean difference", "h + α·v", "Steered answer"],
+        "diagram": ["Paired prompts", "Style direction", "Nudge hidden state", "Steered answer"],
         "image": "assets/latentfader-screenshot.webp",
         "imageSrcset": "assets/latentfader-screenshot-800.webp 800w, assets/latentfader-screenshot.webp 1600w",
         "stack": ["Python", "Qwen2.5-3B", "RunPod", "React", "SST"],
@@ -75,38 +75,5 @@ window.PROJECTS = [
             "Predictive Modelling"
         ],
         "githubUrl": "https://github.com/roshan-raj/social-media-tourism"
-    },
-    {
-        "title": "Blockchain Visualization",
-        "year": 2018,
-        "problem": "Proof-of-work is hard to picture from text alone. This computer-graphics project animates how a block is mined and added to the chain.",
-        "technologies": [
-            "C++",
-            "Computer Graphics",
-            "Blockchain"
-        ],
-        "githubUrl": "https://github.com/roshan-raj/Computer-Graphic-Project-on-working-of-Blockchain"
-    },
-    {
-        "title": "NodeJS Blockchain",
-        "year": 2018,
-        "problem": "A small blockchain with proof-of-work, written to understand the fundamentals by building them.",
-        "technologies": [
-            "JavaScript",
-            "Node.js",
-            "Blockchain"
-        ],
-        "githubUrl": "https://github.com/roshan-raj/NodeJS-BlockChain"
-    },
-    {
-        "title": "Shop Management System",
-        "year": 2018,
-        "problem": "Lets shopkeepers list products and customers buy them, with home delivery or in-store pickup.",
-        "technologies": [
-            "Full Stack",
-            "SQL",
-            "E-commerce"
-        ],
-        "githubUrl": "https://github.com/roshan-raj/Shop-Management-System"
     }
 ];
