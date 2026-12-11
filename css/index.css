@@ -797,6 +797,22 @@ picture {
     margin-bottom: 8px;
 }
 
+/* The employer's own mark beside the title, in its own colours, as a small tile */
+.role-head {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+}
+
+.role-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    object-fit: cover;
+}
+
 .role-title {
     font-size: 1.6rem;
 }
