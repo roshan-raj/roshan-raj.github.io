@@ -18,6 +18,23 @@
 // The skills graph (data/graph.js) reads title and technologies from here too.
 window.PROJECTS = [
     {
+        "title": "Naka",
+        "featured": true,
+        "problem": "AI agents reach GitHub, databases and files through MCP servers, and it's hard to say what an agent did or to stop it. Naka is a Rust gateway that sits in between: it checks every tool call against your rules, passes it on or refuses it, and writes it to a log you can replay. It's early and runs on your own computer for now. Built with Nikhil Amin.",
+        "diagram": ["Agent's tool call", "Rule check", "MCP server", "Replay log"],
+        "image": "assets/naka-screenshot.webp",
+        "imageSrcset": "assets/naka-screenshot-800.webp 800w, assets/naka-screenshot.webp 1600w",
+        "stack": ["Rust", "Tokio", "axum", "MCP"],
+        "technologies": [
+            "Rust",
+            "Tokio",
+            "axum",
+            "serde",
+            "MCP"
+        ],
+        "githubUrl": "https://github.com/TacticalHacker/Naka"
+    },
+    {
         "title": "LatentFader",
         "featured": true,
         "problem": "Changing how a language model sounds usually means rewriting the prompt or retraining it. LatentFader does it with three faders, for concise, funny and technical, that push the model's internal state along a direction found from paired prompts, and a map that shows where each mix lands.",
