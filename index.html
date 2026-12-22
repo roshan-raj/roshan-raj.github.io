@@ -117,6 +117,7 @@
     <main id="main">
         <!-- Hero -->
         <section class="hero" id="home">
+            <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
             <div class="container hero-grid">
                 <div class="hero-copy">
                     <p class="status">
@@ -144,15 +145,52 @@
 
                 <figure class="hero-portrait">
                     <div class="portrait-frame">
-                        <picture>
-                            <source type="image/webp" sizes="(max-width: 820px) 200px, 352px"
-                                srcset="assets/avatar-480.webp 480w, assets/avatar-960.webp 960w">
-                            <img src="assets/avatar-480.png" alt="Illustrated avatar of Roshan Raj" width="480"
-                                height="411" fetchpriority="high">
-                        </picture>
+                        <div class="avatar">
+                            <picture>
+                                <source type="image/webp" sizes="(max-width: 820px) 200px, 352px"
+                                    srcset="assets/avatar-480.webp 480w, assets/avatar-960.webp 960w">
+                                <img src="assets/avatar-480.png" alt="Illustrated avatar of Roshan Raj" width="480"
+                                    height="411" fetchpriority="high">
+                            </picture>
+                            <!-- The fingers, cut out of the same picture so they can tap. js/hero.js fills in
+                                 the picture's address; the paths are in its 960 x 821 pixels. -->
+                            <svg class="avatar-hands" viewBox="0 0 960 821" aria-hidden="true">
+                                <defs><image id="avatar-copy" width="960" height="821" /></defs>
+                            <g class="hand hand-mouse">
+                                <path class="hand-area" d="M124 680 L160 636 L230 636 L290 618 L345 660 L338 770 L300 792 L130 792 Z" />
+                                <clipPath id="finger-1"><path id="finger-1-shape" d="M168 652 L200 649.5 Q206.25 651.25 208 660 L212 668 L208 666.25 L207.5 703.75 Q195 710 178.75 710.5 L165 715 L160 695 L162.5 665 Z" /></clipPath>
+                                <use class="finger-gap" href="#finger-1-shape" />
+                                <g class="finger" style="transform-origin: 0 649.5px"><use href="#avatar-copy" clip-path="url(#finger-1)" /></g>
+                                <clipPath id="finger-2"><path id="finger-2-shape" d="M252.5 667 Q270 663.75 285 668.75 Q291.25 672.5 291.25 680 L292 712.5 Q290 722.5 280 723 L262.5 722 Q250 718.75 248.75 705 L248.75 677.5 L245 679.5 L246.25 673.75 Z" /></clipPath>
+                                <use class="finger-gap" href="#finger-2-shape" />
+                                <g class="finger" style="transform-origin: 0 665px"><use href="#avatar-copy" clip-path="url(#finger-2)" /></g>
+                            </g>
+                            <g class="hand hand-keyboard">
+                                <path class="hand-area" d="M345 720 L522 720 L522 690 L640 618 L700 625 L752 715 L824 755 L824 792 L345 792 Z" />
+                                <clipPath id="finger-3"><path id="finger-3-shape" d="M537.5 693.75 L566.25 693.75 Q573.75 696.25 574.25 702.5 L573.75 722 L527 722 Q526.25 702.5 537.5 693.75 Z" /></clipPath>
+                                <use class="finger-gap" href="#finger-3-shape" />
+                                <g class="finger" style="transform-origin: 0 693.75px"><use href="#avatar-copy" clip-path="url(#finger-3)" /></g>
+                                <clipPath id="finger-4"><path id="finger-4-shape" d="M600 681.25 L627.5 680.5 Q636.25 685 638.75 700 L641.75 715 Q641.75 733.75 632.5 736.25 L610 737 Q600 735 599.5 722.5 L598.25 692.5 L594.5 698 Q594.5 685 600 681.25 Z" /></clipPath>
+                                <use class="finger-gap" href="#finger-4-shape" />
+                                <g class="finger" style="transform-origin: 0 680.5px"><use href="#avatar-copy" clip-path="url(#finger-4)" /></g>
+                                <clipPath id="finger-5"><path id="finger-5-shape" d="M660 655 L692.5 653 Q698.75 657.5 700 675 L702.5 690 L700.5 706.25 Q692.5 713 680 713 Q662.5 711.25 660 700 L657 667.5 L651.75 672.5 Q652.5 660 660 655 Z" /></clipPath>
+                                <use class="finger-gap" href="#finger-5-shape" />
+                                <g class="finger" style="transform-origin: 0 653px"><use href="#avatar-copy" clip-path="url(#finger-5)" /></g>
+                                <clipPath id="finger-6"><path id="finger-6-shape" d="M706.25 683 L730 682 Q741.25 685 743.25 702.5 L744.25 725 Q743.75 737.5 735 739.25 L717.5 739.25 Q705 735 702 720 L700.5 702.5 L703 687.5 Z" /></clipPath>
+                                <use class="finger-gap" href="#finger-6-shape" />
+                                <g class="finger" style="transform-origin: 0 682px"><use href="#avatar-copy" clip-path="url(#finger-6)" /></g>
+                            </g>
+                            </svg>
+                        </div>
                     </div>
                 </figure>
             </div>
+            <button class="icon-btn hero-pause" id="hero-pause" type="button" aria-label="Pause background animation">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path class="icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+                    <path class="icon-play" d="M8 5l11 7-11 7z" />
+                </svg>
+            </button>
         </section>
 
         <!-- About -->
@@ -745,6 +783,7 @@
     <script src="js/vendor/d3-timer.min.js"></script>
     <script src="js/vendor/d3-force.min.js"></script>
     <script src="js/index.js"></script>
+    <script src="js/hero.js"></script>
     <script src="js/architecture.js"></script>
     <script src="js/graph.js"></script>
     <script src="js/life.js"></script>

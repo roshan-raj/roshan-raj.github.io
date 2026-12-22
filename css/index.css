@@ -569,7 +569,35 @@ ol {
     overflow: hidden;
 }
 
+/* The living event graph (js/hero.js), behind the words and the portrait. It fades out
+   at the top and bottom so it never ends in a hard line. */
+.hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(transparent, #000 48px, #000 calc(100% - 80px), transparent);
+    mask-image: linear-gradient(transparent, #000 48px, #000 calc(100% - 80px), transparent);
+}
+
+.hero-pause {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 16px;
+}
+
+.hero-pause .icon-play,
+.hero-pause.is-paused .icon-pause {
+    display: none;
+}
+
+.hero-pause.is-paused .icon-play {
+    display: inline;
+}
+
 .hero-grid {
+    position: relative;
     display: grid;
     grid-template-columns: 1.35fr 1fr;
     align-items: center;
@@ -622,11 +650,37 @@ ol {
     aspect-ratio: 1 / 1.08;
     border-radius: 200px 200px var(--radius) var(--radius);
     background: var(--sand);
+    background: color-mix(in srgb, var(--sand) 55%, transparent); /* the graph's hub shows through */
     border: 1px solid var(--border);
     box-shadow: var(--shadow-lg);
     overflow: hidden;
     display: grid;
     place-items: end center;
+    isolation: isolate;
+    perspective: 700px;
+}
+
+/* Behind the avatar: a glow that brightens with each burst (--beat, from js/hero.js),
+   and a shadow on the floor so it stands in the arch */
+.portrait-frame::before,
+.portrait-frame::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+}
+
+.portrait-frame::before {
+    inset: 0;
+    background: radial-gradient(circle at 50% 60%, var(--accent), transparent 68%);
+    opacity: calc(.18 + var(--beat, 0) * .4);
+}
+
+.portrait-frame::after {
+    left: 14%;
+    right: 14%;
+    bottom: 3%;
+    height: 7%;
+    background: radial-gradient(closest-side, rgba(3, 12, 26, .5), transparent);
 }
 
 /* <picture> wrappers stay out of layout: the <img> inside is styled as before */
@@ -634,14 +688,94 @@ picture {
     display: contents;
 }
 
-.portrait-frame img {
+.avatar {
+    position: relative;
     width: 88%;
-    height: auto;
     margin-bottom: 6%;
     transition: transform .3s var(--ease);
 }
 
-.hero-portrait:hover .portrait-frame img {
+.avatar img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Hover the avatar's mouse and it clicks; hover its keyboard and it types. The cut-out
+   fingers only show while they move, each shortening towards its knuckle. */
+.avatar-hands {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hand-area {
+    fill: transparent;
+}
+
+.finger-gap {
+    fill: #262A35;
+}
+
+.finger,
+.finger-gap {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+@keyframes finger-tap {
+    50% {
+        transform: scaleY(.78);
+    }
+}
+
+@keyframes finger-click {
+    0%, 40%, 100% {
+        transform: none;
+    }
+
+    20% {
+        transform: scaleY(.78);
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .hand:hover .finger,
+    .hand:hover .finger-gap {
+        visibility: visible;
+    }
+
+    .hand-mouse:hover .finger {
+        animation: finger-click 1s ease-in-out infinite;
+    }
+
+    .hand-mouse:hover .finger ~ .finger {
+        animation-delay: .5s;
+    }
+
+    /* Slightly different speeds, so the typing never falls into step */
+    .hand-keyboard:hover .finger {
+        animation: finger-tap .38s ease-in-out infinite;
+    }
+
+    .hand-keyboard:hover .finger:nth-of-type(2) {
+        animation-duration: .46s;
+        animation-delay: -.2s;
+    }
+
+    .hand-keyboard:hover .finger:nth-of-type(3) {
+        animation-duration: .34s;
+        animation-delay: -.1s;
+    }
+
+    .hand-keyboard:hover .finger:nth-of-type(4) {
+        animation-duration: .52s;
+        animation-delay: -.3s;
+    }
+}
+
+.hero-portrait:hover .avatar {
     transform: translateY(-4px);
 }
 
@@ -2331,7 +2465,7 @@ html:not(.js) .graph-caption,
     }
 
     .article:hover .article-title,
-    .hero-portrait:hover .portrait-frame img {
+    .hero-portrait:hover .avatar {
         transform: none;
     }
 }
@@ -2343,7 +2477,8 @@ html:not(.js) .arch,
 html:not(.js) .travel,
 html:not(.js) #theme-toggle,
 html:not(.js) .copy-btn,
-html:not(.js) .menu-btn {
+html:not(.js) .menu-btn,
+html:not(.js) .hero-pause {
     display: none;
 }
 
@@ -2366,7 +2501,8 @@ html:not(.js) .menu-btn {
 
 /* ---------- Hero entrance ----------
    The one entrance on the page: the hero settles in once on load, in CSS so it
-   never waits for a script. Everything below is simply there when you scroll. */
+   never waits for a script, while the graph behind it grows out of the portrait
+   (js/hero.js). Everything below is simply there when you scroll. */
 
 @keyframes hero-in {
     from {
@@ -2397,6 +2533,11 @@ html:not(.js) .menu-btn {
         animation: none !important;
     }
 
+    /* The graph is a still picture here, so there is nothing to pause */
+    .hero-pause {
+        display: none;
+    }
+
     .btn:hover,
     .btn:active,
     .icon-btn:active,
@@ -2405,7 +2546,7 @@ html:not(.js) .menu-btn {
     .socials a:active,
     .copy-btn:active,
     .nav a:active,
-    .hero-portrait:hover .portrait-frame img,
+    .hero-portrait:hover .avatar,
     .contact-email:hover svg,
     .btn-primary:hover svg,
     .article:hover svg,

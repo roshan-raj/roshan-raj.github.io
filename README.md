@@ -33,11 +33,13 @@ data/
     india-outline.js
 js/
     index.js        theme, menu, reveals, Projects and Writing
+    hero.js         the living event graph behind the hero
     graph.js        the skills graph (uses js/vendor/d3-force and its three helpers)
     architecture.js the Architecture walkthrough
     life.js         the map and trip postcards
     squadfit.js     the "Last 7 days" gym block, from the SquadFit public stats API
-scripts/            not deployed: deploy, link-preview card and resume PDF builders
+scripts/            not deployed: deploy, link-preview card and resume PDF builders,
+                    and check-hero.mjs, which tests the hero graph in headless Chrome
 ```
 
 To add or change a project, edit `data/projects.js`; the comment at its top lists the
